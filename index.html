@@ -42,7 +42,7 @@ button:hover{border-color:var(--link)}button:disabled{opacity:.55;cursor:default
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1.5px solid var(--link);border-radius:99px;padding:3px 12px;font-size:15px}
 .note{white-space:pre-wrap;overflow-wrap:anywhere}.sec .acts{margin-top:auto}
 .files{list-style:none;margin:0;padding:0}.files li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
-.files a{flex:1;color:var(--link);overflow-wrap:anywhere;padding:8px 0}.files img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.files a{flex:1;color:var(--link);overflow-wrap:anywhere;padding:8px 0}.files small{display:block;color:var(--soft);font-size:14px}.phys .files small{color:#fff}.files img{width:44px;height:44px;object-fit:cover;border-radius:6px}
 .pts{display:grid;gap:18px;margin-top:22px}.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:end}.pt .bar,.pt p{grid-column:1/-1}.pt b.n{font:700 24px Gabarito,sans-serif}
 .scale{position:relative;margin:12px 0 34px}.scale .bar{height:26px;border-radius:8px}.scale .bar i{border-radius:8px}.scale u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink);text-decoration:none}.scale u span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600}
 .chips .on{background:var(--link);color:var(--bg);font-weight:600}
@@ -112,7 +112,8 @@ const VAX={
  'vax-tdap':['Tdap','1 dose within the past 10 years.',[D('d1','Date I got it')]],
  'vax-tb':['TB test','Skin test, QuantiFERON Gold or T-Spot, within 12 months of applying and every year after.',[D('d1','Test date'),['tbr','Result','select',{opts:[['','Not back yet'],['neg','Negative'],['pos','Positive']],half:1}],['xray','Positive test: my chest x-ray was clear of active disease','check',{when:v=>v.tbr==='pos'}]]],
  'vax-flu':['Flu shot','Current season’s shot, by October 1. This one isn’t on the application list, so plan it for after you’re accepted.',[D('d1','Date I got it')]],
- 'vax-covid':['COVID-19 (optional)','Dallas College doesn’t require it, but a hospital you’re placed at might.',[D('d1','Dose 1'),D('d2','Latest dose')]]};
+ 'vax-covid':['COVID-19 (optional)','Dallas College doesn’t require it, but a hospital you’re placed at might.',[D('d1','Dose 1'),D('d2','Latest dose')]],
+ 'vax-other':['Other vaccines on my record','Not on Dallas College’s list. Kept here in case a hospital asks.',[]]};
 const PRE=[['BIOL 2401'],['ENGL 1301'],['MATH 1342','MATH 1314'],['RNSG 1301','RNSG 1311']];
 const BSN=[['ARTS 1301'],['BIOL 1322'],['BIOL 1406'],['CHEM 1405','CHEM 1411'],['ENGL 1302'],['ENGL 2311'],['GOVT 2305'],['GOVT 2306'],['HIST 1301'],['HIST 1302'],['HUMA 1311'],['HUMA 1315'],['MATH 1342','MATH 1314'],['PHIL 1301','PHIL 2306'],['SPAN 1300'],['SPCH 1311'],['SPCH 1315'],['SOCI 1301'],['RNSG 1301','RNSG 1311']];
 const STAT=[['now','Taking now'],['planned','Still need to take'],['done','Finished']];
@@ -184,11 +185,12 @@ function vstat(k,S=conf()){const v=docs.get(k)||{},yes=n=>[1,n],no=n=>[0,n];
  if(k==='vax-tdap')return !v.d1?no('Not added yet'):v.d1>=shift(S.deadline,-120)?yes('Good through '+fmt(shift(v.d1,120))):no('Over 10 years old by the deadline');
  if(k==='vax-tb')return !v.d1?no('Not added yet'):v.d1<shift(S.deadline,-12)?no('Too early for your application, test again'):v.tbr==='neg'||v.tbr==='pos'&&v.xray?yes('Done'):no(v.tbr==='pos'?'Needs a clear chest x-ray':'Waiting on result');
  if(k==='vax-phys')return !v.d1?no(v.appt?'Booked for '+fmt(v.appt):'Not done yet'):v.d1<shift(S.deadline,-12)?no('Too early for your application'):v.formok?yes('Done'):no('Needs the signed Dallas College form');
+ if(k==='vax-other')return v.notes?yes('Saved'):no('Nothing added');
  return v.d1?yes('Added'):no('Not needed yet')}
 const until=n=>n<0?`Expired ${-n} day${n===-1?'':'s'} ago`:n===0?'Expires today':n<90?`${n} day${n===1?'':'s'} left`:`${Math.floor(n/30.44)} months left`;
 
 const files=(parent,sec='')=>{const l=kind('file').filter(f=>f.parent===parent&&(f.sec||'')===sec);
- return l.length?`<ul class="files">${l.map(f=>{const u='/_blob/'+encodeURIComponent(f.asset);return `<li>${/^image/.test(f.type)?`<img src="${u}" alt="">`:''}<a href="${u}" target="_blank" rel="noopener">${esc(f.name)}</a><button id="x${esc(f.id)}" data-del="${esc(f.id)}" aria-label="Delete ${esc(f.name)}">Delete</button></li>`}).join('')}</ul>`:''};
+ return l.length?`<ul class="files">${l.map(f=>{const u='/_blob/'+encodeURIComponent(f.asset);return `<li>${/^image/.test(f.type)?`<img src="${u}" alt="">`:''}<a href="${u}" target="_blank" rel="noopener">${esc(f.name)}${f.note?`<small>${esc(f.note)}</small>`:''}</a><button id="x${esc(f.id)}" data-del="${esc(f.id)}" aria-label="Delete ${esc(f.name)}">Delete</button></li>`}).join('')}</ul>`:''};
 const up=(parent,sec,label)=>`<button id="u${esc(parent)}${sec}" data-up="${esc(parent)}" data-sec="${sec}">${label}</button>`;
 
 function render(){
@@ -243,7 +245,7 @@ function render(){
  $('physBody').innerHTML=`<div class="phys"><div><h3>Physical exam</h3><p class="big" style="margin-top:8px">${ps[0]?'Done '+esc(fmt(ph.d1)):`Get it in ${esc(mon(shift(dl,-2)))} or ${esc(mon(shift(dl,-1)))}`}</p></div><p>It has to be dated ${esc(fmt(shift(dl,-12)))} or later and turned in by ${esc(fmt(dl))}${S.sure?'':' (likely deadline)'}. Bring the Dallas College Physical Exam form. A doctor or nurse practitioner has to sign it.</p><div><span class="tag">${esc(ps[1])}</span></div>${ph.notes?`<p class="note">${esc(ph.notes)}</p>`:''}${files('vax-phys')}<div class="acts"><button class="main" id="vfphys" data-form="vax-phys" data-id="vax-phys">Add exam dates</button>${up('vax-phys','','Upload form')}</div></div>`;
  $('vaxBody').innerHTML=Object.entries(VAX).map(([k,x])=>{const v=docs.get(k)||{},st=vstat(k),f=files(k);
   const ds=x[2].filter(q=>q[2]==='date'&&v[q[0]]).map(q=>q[1]+': '+fmt(v[q[0]])).join(' · ');
-  return `<div class="vx"><div><h3>${x[0]}</h3><p class="soft">${x[1]}</p>${ds?`<p><b>${esc(ds)}</b></p>`:''}${v.notes?`<p class="note">${esc(v.notes)}</p>`:''}<span class="${st[0]?'':'tag'}">${esc(st[1])}${st[0]&&!f?'. Upload your proof next.':''}</span></div><div class="acts"><button id="vf${k}" data-form="${k}" data-id="${k}" aria-label="Add dates for ${x[0]}">${docs.has(k)?'Edit':'Add'} dates</button>${up(k,'','Upload record')}</div>${f}</div>`}).join('');
+  return `<div class="vx"><div><h3>${x[0]}</h3><p class="soft">${x[1]}</p>${ds?`<p><b>${esc(ds)}</b></p>`:''}${v.notes?`<p class="note">${esc(v.notes)}</p>`:''}<span class="${st[0]?'':'tag'}">${esc(st[1])}${st[0]&&!f?'. Upload your proof next.':''}</span></div><div class="acts"><button id="vf${k}" data-form="${k}" data-id="${k}" aria-label="Add dates for ${x[0]}">${docs.has(k)?'Edit':'Add'} ${k==='vax-other'?'notes':'dates'}</button>${up(k,'','Upload record')}</div>${f}</div>`}).join('');
 
 
  $('courseList').innerHTML=STAT.map(([k,label])=>{const l=C.filter(c=>c.status===k).sort((a,b)=>{const e=k==='done'?'':'9999',x=when(a)||e,y=when(b)||e;return (x<y?-1:x>y?1:0)*(k==='done'?-1:1)||a.name.localeCompare(b.name)});
