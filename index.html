@@ -87,11 +87,11 @@ const SEC={reading:['Reading',['Key ideas and details','Craft and structure','In
  english:['English and language usage',['Conventions of standard English','Knowledge of language','Vocabulary']]};
 const STAT=[['now','Taking now'],['planned','Still need to take'],['done','Finished']];
 const F={
- settings:{t:'GPA and goals',f:[['official','GPA on my transcript','number',{max:5,step:.001,hint:'Optional. Shown next to the GPA worked out from your classes.'}],['goalGpa','GPA goal','number',{max:5,step:.01,half:1}],['goalTeas','TEAS goal (%)','number',{max:100,step:.1,half:1}]]},
+ settings:{t:'GPA and goals',f:[['official','GPA on my transcript','number',{max:5,step:.001,hint:'Optional. Shown next to the GPA worked out from your classes.'}],['goalGpa','GPA goal','number',{max:5,step:.01,half:1}],['goalTeas','TEAS overall goal (%)','number',{max:100,step:.1,half:1}],['goalSec','TEAS goal for each section (%)','number',{max:100,step:.1}]]},
  course:{t:'class',f:[['name','Class name','text',{req:1}],['code','Course code','text',{half:1}],['credits','Credits','number',{max:30,step:.5,half:1}],['status','Status','select',{opts:STAT}],
-  ['start','Start date','date',{half:1}],['end','End date','date',{half:1}],['term','Term','text',{hint:'Like Fall or Spring, if you don’t have exact dates yet.'}],
+  ['start','Start date','date',{half:1}],['end','End date','date',{half:1}],['term','Term','text',{hint:'Like Fall 2026, if you don’t have exact dates.'}],
   ['grade','Grade','select',{opts:GR.map(g=>[g,({'':'Not graded yet',P:'P (pass)',TR:'TR (transfer)',W:'W (withdrawn)',I:'I (incomplete)'})[g]||g]),hint:'If you’re taking it now, put your grade so far.',when:v=>v.status!=='planned'}],
-  ['science','Science class (counts in science GPA)','check'],['skip','Leave out of my GPA (like a replaced retake)','check'],['notes','Notes','area']]},
+  ['science','Science class (counts in science GPA)','check'],['prereq','Program prerequisite (counts in prerequisite GPA)','check'],['skip','Leave out of my GPA (like a replaced retake)','check'],['notes','Notes','area']]},
  teas:{t:'TEAS test',f:[['date','Test date','date',{half:1}],['total','Overall score (%)','number',{max:100,step:.1,half:1}],...Object.entries(SEC).map(([k,s])=>[k,s[0]+' (%)','number',{max:100,step:.1,half:1}])]},
  weak:{f:[]},
  cert:{t:'certification',f:[['name','Certification','text',{req:1}],['status','Status','select',{opts:[['have','I have it'],['want','I want to get it']]}],['org','Issued by','text',{hint:'Like American Heart Association or Red Cross.'}],
@@ -102,10 +102,11 @@ const kind=k=>[...docs].filter(([,d])=>d.kind===k).map(([id,d])=>({id,...d}));
 const day=s=>s?new Date(s+'T12:00'):null, fmt=s=>s?day(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
 const left=s=>Math.round((day(s)-new Date().setHours(12,0,0,0))/864e5);
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const when=c=>{if(c.start)return c.start;const m=/(spring|summer|fall|winter)\D*(\d{4})/i.exec(c.term||'');return m?m[2]+{spring:'-01',summer:'-06',fall:'-08',winter:'-12'}[m[1].toLowerCase()]:''};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const has=v=>v!==undefined&&v!==null&&v!=='';
 const say=(m,keep)=>{clearTimeout(tt);$('toast').textContent=m;$('toast').hidden=false;if(!keep)tt=setTimeout(()=>$('toast').hidden=true,5000)};
-const gpa=l=>{let p=0,c=0;for(const x of l)if(!x.skip&&x.grade in PTS&&x.credits>0){p+=PTS[x.grade]*x.credits;c+=+x.credits}return c?(p/c).toFixed(2):null};
+const gpa=l=>{let p=0,c=0;for(const x of l)if(!x.skip&&x.grade in PTS&&x.credits>0){p+=PTS[x.grade]*x.credits;c+=+x.credits}return c?(Math.floor(p/c*1000+1e-6)/1000).toFixed(3):null};
 const tests=()=>kind('teas').sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
 const current=()=>{const t=tests();return t.find(x=>x.id===sel)||t.find(x=>has(x.total)||Object.keys(SEC).some(k=>has(x[k])))||t[0]};
 const until=n=>n<0?`Expired ${-n} day${n===-1?'':'s'} ago`:n===0?'Expires today':n<90?`${n} day${n===1?'':'s'} left`:`${Math.floor(n/30.44)} months left`;
@@ -116,26 +117,26 @@ const up=(parent,sec,label)=>`<button id="u${esc(parent)}${sec}" data-up="${esc(
 
 function render(){
  const foc=document.activeElement?.id, S=docs.get('settings')||{}, C=kind('course'), done=C.filter(c=>c.status==='done'), now=C.filter(c=>c.status==='now');
- const g=gpa(done), sg=gpa(done.filter(c=>c.science)), pg=now.some(c=>c.grade in PTS&&!c.skip&&c.credits>0)?gpa([...done,...now]):null;
+ const g=gpa(done), sg=gpa(done.filter(c=>c.science)), rg=gpa(done.filter(c=>c.prereq)), pg=now.some(c=>c.grade in PTS&&!c.skip&&c.credits>0)?gpa([...done,...now]):null;
  const cr=done.filter(c=>!['W','F','I',''].includes(c.grade||'')&&!c.skip).reduce((a,c)=>a+(+c.credits||0),0);
  const T=tests(), best=Math.max(...T.filter(t=>has(t.total)).map(t=>t.total));
  const K=kind('cert'), nx=K.filter(c=>c.status!=='want'&&c.expires).sort((a,b)=>a.expires<b.expires?-1:1)[0];
- $('figs').innerHTML=`<div><p class="big gpa">${g??(has(S.official)?esc(S.official):'–')}</p><span>${g?'GPA from finished classes':has(S.official)?'GPA on transcript':'GPA shows once you add graded classes with credits'}</span>${[g&&has(S.official)&&'Transcript: '+S.official,sg&&'Science: '+sg,pg&&'With current grades: '+pg,has(S.goalGpa)&&'Goal: '+S.goalGpa].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ $('figs').innerHTML=`<div><p class="big gpa">${g??(has(S.official)?esc(S.official):'–')}</p><span>${g?'GPA from finished classes':has(S.official)?'GPA on transcript':'GPA shows once you add graded classes with credits'}</span>${[g&&has(S.official)&&'Transcript: '+S.official,rg&&'Prerequisites: '+rg,sg&&'Science: '+sg,pg&&'With current grades: '+pg,has(S.goalGpa)&&'Goal: '+S.goalGpa].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
  <div><p class="big">${cr}</p><span>credits finished</span></div>
  <div><p class="big">${isFinite(best)?esc(best)+'%':'–'}</p><span>best TEAS score</span>${has(S.goalTeas)?`<span>Goal: ${esc(S.goalTeas)}%</span>`:''}</div>
  <div><p class="big">${nx?esc(fmt(nx.expires)):'–'}</p><span>${nx?esc(nx.name)+(left(nx.expires)<0?' expired':' expires'):'next expiration date'}</span></div>`;
 
- $('courseList').innerHTML=STAT.map(([k,label])=>{const l=C.filter(c=>c.status===k).sort((a,b)=>{const x=a.start||'9999',y=b.start||'9999';return (x<y?-1:x>y?1:0)*(k==='done'?-1:1)||a.name.localeCompare(b.name)});
+ $('courseList').innerHTML=STAT.map(([k,label])=>{const l=C.filter(c=>c.status===k).sort((a,b)=>{const e=k==='done'?'':'9999',x=when(a)||e,y=when(b)||e;return (x<y?-1:x>y?1:0)*(k==='done'?-1:1)||a.name.localeCompare(b.name)});
   const sum=l.reduce((a,c)=>a+(+c.credits||0),0);
-  return `<div class="grp"><h3>${label}<span>${l.length?`${l.length} class${l.length>1?'es':''}, ${sum} credits`:''}</span></h3>${l.map(c=>{
+  return `<div class="grp"><h3>${label}<span>${l.length?`${l.length} class${l.length>1?'es':''}${k==='done'?', retakes and withdrawals included':`, ${sum} credits`}`:''}</span></h3>${l.map(c=>{
    const dt=k==='now'&&c.end?'Ends '+fmt(c.end):c.start?(k==='planned'?'Starts ':'')+fmt(c.start):'';
-   return `<div class="row"><div><b>${esc(c.name)}</b><span class="soft note">${esc([c.code,c.notes].filter(Boolean).join(' · '))}</span></div><span class="soft when">${esc([c.term,dt].filter(Boolean).join(', ')||'No date yet')}</span><span class="soft cr">${has(c.credits)?esc(c.credits)+' cr':''}</span><span class="g">${k==='planned'?'':esc(c.grade||'–')}</span><button id="e${esc(c.id)}" data-form="course" data-id="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button></div>`}).join('')||`<p class="none">${{now:'No current classes added yet.',planned:'Add the classes you still need and the date you’ll take each one.',done:'Add finished classes with their grade and credits.'}[k]}</p>`}</div>`}).join('');
+   return `<div class="row"><div><b>${esc(c.name)}</b><span class="soft note">${esc([c.code,c.skip&&'Not in GPA',c.notes].filter(Boolean).join(' · '))}</span></div><span class="soft when">${esc([c.term,dt].filter(Boolean).join(', ')||'No date yet')}</span><span class="soft cr">${has(c.credits)?esc(c.credits)+' cr':''}</span><span class="g">${k==='planned'?'':esc(c.grade||'–')}</span><button id="e${esc(c.id)}" data-form="course" data-id="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button></div>`}).join('')||`<p class="none">${{now:'No current classes added yet.',planned:'Add the classes you still need and the date you’ll take each one.',done:'Add finished classes with their grade and credits.'}[k]}</p>`}</div>`}).join('');
  $('transcripts').innerHTML=`<h3>Transcripts</h3>${files('transcripts')||'<p class="none">Keep a photo or PDF of your transcript here.</p>'}<div class="acts" style="margin-top:8px">${up('transcripts','','Upload transcript')}</div>`;
 
  const t=current()||{}, tid=t.id||'', sc=Object.keys(SEC).filter(k=>has(t[k])), low=sc.length>1?Math.min(...sc.map(k=>t[k])):-1;
  $('teasBody').innerHTML=(T.length>1?`<div class="tabs">${T.map(x=>`<button id="t${esc(x.id)}" data-test="${esc(x.id)}" aria-pressed="${x.id===tid}">${esc(fmt(x.date)||'No date')}</button>`).join('')}</div>`:'')+
  `<div class="total"><p class="big">${has(t.total)?esc(t.total)+'%':'–'}</p><div><b>Overall score</b><p class="soft">${t.date?(left(t.date)>0?'Test on ':'Taken ')+esc(fmt(t.date)):'No test date yet'}</p></div>${tid?`<button id="et" data-form="teas" data-id="${esc(tid)}">Edit scores</button>${up(tid,'','Upload score report')}`:''}</div>${tid?files(tid):''}
- <div class="secs">${Object.entries(SEC).map(([k,s])=>{const w=t[k+'_w']||[],n=t[k+'_n'];return `<div class="sec"><div class="top"><div><h3>${s[0]}</h3>${has(t[k])&&t[k]===low?'<span class="tag">Lowest section</span>':''}</div><p class="big">${has(t[k])?esc(t[k])+'%':'–'}</p></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,+t[k]||0))}%"></i></div>
+ <div class="secs">${Object.entries(SEC).map(([k,s])=>{const w=t[k+'_w']||[],n=t[k+'_n'];return `<div class="sec"><div class="top"><div><h3>${s[0]}</h3>${has(t[k])&&t[k]===low?'<span class="tag">Lowest section</span>':''}</div><p class="big">${has(t[k])?esc(t[k])+'%':'–'}</p></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,+t[k]||0))}%"></i></div>${has(S.goalSec)?`<p class="soft">Goal: ${esc(S.goalSec)}%${has(t[k])?(t[k]>=S.goalSec?', met':`, ${+(S.goalSec-t[k]).toFixed(1)} points to go`):''}</p>`:''}
  <div><b>Where I was weak</b>${w.length?`<div class="chips" style="margin-top:8px">${w.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${n?`<p class="note" style="margin-top:8px">${esc(n)}</p>`:''}${!w.length&&!n?'<p class="soft">Nothing added yet.</p>':''}</div>${tid?files(tid,k):''}<div class="acts"><button id="w${k}" data-form="weak" data-sec="${k}" data-id="${esc(tid)}">${w.length||n?'Edit':'Add'} weak spots</button>${up(tid,k,'Upload file')}</div></div>`}).join('')}</div>`;
 
  const card=c=>{const want=c.status==='want',d=c.expires?left(c.expires):null;return `<article class="card ${want?'want':''}"><div class="face"><h3>${esc(c.name)}</h3><div>${want?'<span class="tag">Want to get</span>':d===null?'No expiry date added':`<span class="${d<90?'tag':''}">${until(d)}</span>`}</div></div><div class="body"><div class="dates">${want?`<div><span>Planned for</span><b>${esc(fmt(c.plan)||'Not set')}</b></div>`:`<div><span>Got it</span><b>${esc(fmt(c.issued)||'Not set')}</b></div><div><span>Expires</span><b>${esc(fmt(c.expires)||'Not set')}</b></div>`}</div>${c.org?`<p class="soft">${esc(c.org)}</p>`:''}${c.notes?`<p class="note">${esc(c.notes)}</p>`:''}${files(c.id)}<div class="acts"><button id="e${esc(c.id)}" data-form="cert" data-id="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button>${up(c.id,'','Upload card')}</div></div></article>`};
