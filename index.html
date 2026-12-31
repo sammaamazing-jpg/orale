@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>School and TEAS tracker</title>
+<meta name="claude:search" content="A personal school tracker for health-program students. Add finished, current and future classes with grades, credits and dates, and it works out GPA. Log TEAS scores by section with weak spots, notes and uploaded score reports, and keep BLS and other certifications with issue and expiry dates. Wine-red header, white lists and wallet-style cards. Also known as a grade book, GPA calculator, prerequisite planner or certification tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f15);--ink:light-dark(#2b1019,#fbeef1);--soft:light-dark(#6d4a56,#d3b1bc);--wine:light-dark(#7a1b3b,#5a1029);--link:light-dark(#7a1b3b,#ffb3c6);--pink:light-dark(#fbe6ea,#351a25);--line:light-dark(#e6c9d1,#573040);--gold:#ffd042;--field:light-dark(#fff,#1d0f15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(28px,4vw,36px)}h3{font-size:20px}
+p{margin:0}[hidden]{display:none!important}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1180px)/2),4vw)}
+header{background:var(--wine);color:#fff}
+header a{color:#fff}
+.figs{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:24px;margin-top:28px;align-items:end}
+.figs>div{border-top:2px solid #ffffff59;padding-top:12px;align-self:stretch}
+.figs .big{font-size:clamp(28px,4vw,40px);overflow-wrap:anywhere}.figs .gpa{font-size:clamp(64px,10vw,104px);color:var(--gold)}
+.figs span{display:block;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:20px}nav a{padding:10px 0;font-weight:600}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.soft{color:var(--soft);font-size:15px}
+button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--link);cursor:pointer}
+button.main{background:var(--gold);border-color:var(--gold);color:#2b1019}
+button:hover{border-color:var(--link)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}header :focus-visible{outline-color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.grp{margin-top:28px}.grp>h3{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--link)}
+.grp>h3 span{font:500 15px Figtree,sans-serif;color:var(--soft)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 180px 80px 60px auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row b{display:block;overflow-wrap:anywhere}.row .g{font:700 24px Gabarito,sans-serif}
+.none{padding:16px 0;color:var(--soft)}
+.pink{background:var(--pink)}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sec{background:var(--bg);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sec .top{display:flex;justify-content:space-between;align-items:end;gap:10px}.sec .big{font-size:40px;flex:none}
+.bar{height:12px;border-radius:6px;background:var(--pink);overflow:hidden}.bar i{display:block;height:100%;background:var(--link);border-radius:6px}
+.tag{display:inline-block;background:var(--gold);color:#2b1019;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1.5px solid var(--link);border-radius:99px;padding:3px 12px;font-size:15px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}.sec .acts{margin-top:auto}
+.files{list-style:none;margin:0;padding:0}.files li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
+.files a{flex:1;color:var(--link);overflow-wrap:anywhere;padding:8px 0}.files img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.tabs [aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.total{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-bottom:20px}.total .big{font-size:52px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card>div{padding:18px 20px}.card .face{background:var(--wine);color:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.card.want .face{background:var(--pink);color:var(--ink)}
+.card .body{display:grid;gap:14px;flex:1;align-content:start}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dates b{display:block;font-size:18px}.dates span{color:var(--soft);font-size:14px}
+#state{background:var(--gold);color:#2b1019;padding:12px max(16px,4vw);font-weight:500}
+#toast{position:fixed;inset:auto 16px 16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:5}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:22px}
+dialog::backdrop{background:#1d0f15b3}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}form>*{grid-column:1/-1}form>.half{grid-column:auto}
+label,legend{font-weight:600;font-size:15px}label small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 11px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--soft);border-radius:9px}
+textarea{min-height:110px;resize:vertical}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.ck input{width:22px;height:22px;accent-color:#7a1b3b;flex:none}
+fieldset{border:0;padding:0;margin:0}#err{color:var(--link);font-weight:600}
+@media(max-width:760px){.figs{grid-template-columns:1fr 1fr}.secs{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) auto auto}.row .when{grid-column:1;grid-row:2}.row .cr{grid-column:2/4;grid-row:2;text-align:right}.row .g{grid-column:2;grid-row:1}.row button{grid-column:3;grid-row:1}}
+@media(max-width:400px){form>.half{grid-column:1/-1}}
+</style></head><body>
+<div id="state" role="status">Loading your saved info…</div>
+<header class="band"><h1>School and TEAS tracker</h1>
+<div class="figs" id="figs"></div>
+<nav><a href="#classes">Classes</a><a href="#teas">TEAS</a><a href="#certs">BLS and certifications</a></nav></header>
+<main>
+<section class="band" id="classes"><div class="head"><h2>Classes</h2><div class="acts"><button id="gpaEdit" data-form="settings" data-id="settings">Transcript GPA and goals</button><button class="main" id="addClass" data-form="course">Add a class</button></div></div><div id="courseList"></div><div id="transcripts" class="grp"></div></section>
+<section class="band pink" id="teas"><div class="head"><h2>TEAS</h2><button class="main" id="addTeas" data-form="teas">Add a test date or scores</button></div><div id="teasBody"></div></section>
+<section class="band" id="certs"><div class="head"><h2>BLS and certifications</h2><button class="main" id="addCert" data-form="cert">Add a certification</button></div><div id="certList" class="cards"></div></section>
+</main>
+<input type="file" id="picker" multiple hidden accept="image/jpeg,image/png,image/webp,application/pdf">
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><form id="form"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PTS={'A+':4,A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'C-':1.7,'D+':1.3,D:1,'D-':.7,F:0};
+const GR=['',...Object.keys(PTS),'P','TR','W','I'];
+const SEC={reading:['Reading',['Key ideas and details','Craft and structure','Integration of knowledge and ideas']],
+ math:['Math',['Numbers and algebra','Measurement and data']],
+ science:['Science',['Human anatomy and physiology','Biology','Chemistry','Scientific reasoning']],
+ english:['English and language usage',['Conventions of standard English','Knowledge of language','Vocabulary']]};
+const STAT=[['now','Taking now'],['planned','Still need to take'],['done','Finished']];
+const F={
+ settings:{t:'GPA and goals',f:[['official','GPA on my transcript','number',{max:5,step:.001,hint:'Optional. Shown next to the GPA worked out from your classes.'}],['goalGpa','GPA goal','number',{max:5,step:.01,half:1}],['goalTeas','TEAS goal (%)','number',{max:100,step:.1,half:1}]]},
+ course:{t:'class',f:[['name','Class name','text',{req:1}],['code','Course code','text',{half:1}],['credits','Credits','number',{max:30,step:.5,half:1}],['status','Status','select',{opts:STAT}],
+  ['start','Start date','date',{half:1}],['end','End date','date',{half:1}],['term','Term','text',{hint:'Like Fall or Spring, if you don’t have exact dates yet.'}],
+  ['grade','Grade','select',{opts:GR.map(g=>[g,({'':'Not graded yet',P:'P (pass)',TR:'TR (transfer)',W:'W (withdrawn)',I:'I (incomplete)'})[g]||g]),hint:'If you’re taking it now, put your grade so far.',when:v=>v.status!=='planned'}],
+  ['science','Science class (counts in science GPA)','check'],['skip','Leave out of my GPA (like a replaced retake)','check'],['notes','Notes','area']]},
+ teas:{t:'TEAS test',f:[['date','Test date','date',{half:1}],['total','Overall score (%)','number',{max:100,step:.1,half:1}],...Object.entries(SEC).map(([k,s])=>[k,s[0]+' (%)','number',{max:100,step:.1,half:1}])]},
+ weak:{f:[]},
+ cert:{t:'certification',f:[['name','Certification','text',{req:1}],['status','Status','select',{opts:[['have','I have it'],['want','I want to get it']]}],['org','Issued by','text',{hint:'Like American Heart Association or Red Cross.'}],
+  ['issued','Date I got it','date',{half:1,when:v=>v.status!=='want'}],['expires','Expires','date',{half:1,when:v=>v.status!=='want'}],['two','','two',{when:v=>v.status!=='want'}],['plan','Date I plan to get it','date',{when:v=>v.status==='want'}],['notes','Notes','area']]}
+};
+let docs=new Map(),db,assets,path,loaded=false,open=null,sel=null,pick=null,back=null,tt;
+const kind=k=>[...docs].filter(([,d])=>d.kind===k).map(([id,d])=>({id,...d}));
+const day=s=>s?new Date(s+'T12:00'):null, fmt=s=>s?day(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
+const left=s=>Math.round((day(s)-new Date().setHours(12,0,0,0))/864e5);
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const has=v=>v!==undefined&&v!==null&&v!=='';
+const say=(m,keep)=>{clearTimeout(tt);$('toast').textContent=m;$('toast').hidden=false;if(!keep)tt=setTimeout(()=>$('toast').hidden=true,5000)};
+const gpa=l=>{let p=0,c=0;for(const x of l)if(!x.skip&&x.grade in PTS&&x.credits>0){p+=PTS[x.grade]*x.credits;c+=+x.credits}return c?(p/c).toFixed(2):null};
+const tests=()=>kind('teas').sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+const current=()=>{const t=tests();return t.find(x=>x.id===sel)||t.find(x=>has(x.total)||Object.keys(SEC).some(k=>has(x[k])))||t[0]};
+const until=n=>n<0?`Expired ${-n} day${n===-1?'':'s'} ago`:n===0?'Expires today':n<90?`${n} day${n===1?'':'s'} left`:`${Math.floor(n/30.44)} months left`;
+
+const files=(parent,sec='')=>{const l=kind('file').filter(f=>f.parent===parent&&(f.sec||'')===sec);
+ return l.length?`<ul class="files">${l.map(f=>{const u='/_blob/'+encodeURIComponent(f.asset);return `<li>${/^image/.test(f.type)?`<img src="${u}" alt="">`:''}<a href="${u}" target="_blank" rel="noopener">${esc(f.name)}</a><button id="x${esc(f.id)}" data-del="${esc(f.id)}" aria-label="Delete ${esc(f.name)}">Delete</button></li>`}).join('')}</ul>`:''};
+const up=(parent,sec,label)=>`<button id="u${esc(parent)}${sec}" data-up="${esc(parent)}" data-sec="${sec}">${label}</button>`;
+
+function render(){
+ const foc=document.activeElement?.id, S=docs.get('settings')||{}, C=kind('course'), done=C.filter(c=>c.status==='done'), now=C.filter(c=>c.status==='now');
+ const g=gpa(done), sg=gpa(done.filter(c=>c.science)), pg=now.some(c=>c.grade in PTS&&!c.skip&&c.credits>0)?gpa([...done,...now]):null;
+ const cr=done.filter(c=>!['W','F','I',''].includes(c.grade||'')&&!c.skip).reduce((a,c)=>a+(+c.credits||0),0);
+ const T=tests(), best=Math.max(...T.filter(t=>has(t.total)).map(t=>t.total));
+ const K=kind('cert'), nx=K.filter(c=>c.status!=='want'&&c.expires).sort((a,b)=>a.expires<b.expires?-1:1)[0];
+ $('figs').innerHTML=`<div><p class="big gpa">${g??(has(S.official)?esc(S.official):'–')}</p><span>${g?'GPA from finished classes':has(S.official)?'GPA on transcript':'GPA shows once you add graded classes with credits'}</span>${[g&&has(S.official)&&'Transcript: '+S.official,sg&&'Science: '+sg,pg&&'With current grades: '+pg,has(S.goalGpa)&&'Goal: '+S.goalGpa].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ <div><p class="big">${cr}</p><span>credits finished</span></div>
+ <div><p class="big">${isFinite(best)?esc(best)+'%':'–'}</p><span>best TEAS score</span>${has(S.goalTeas)?`<span>Goal: ${esc(S.goalTeas)}%</span>`:''}</div>
+ <div><p class="big">${nx?esc(fmt(nx.expires)):'–'}</p><span>${nx?esc(nx.name)+(left(nx.expires)<0?' expired':' expires'):'next expiration date'}</span></div>`;
+
+ $('courseList').innerHTML=STAT.map(([k,label])=>{const l=C.filter(c=>c.status===k).sort((a,b)=>{const x=a.start||'9999',y=b.start||'9999';return (x<y?-1:x>y?1:0)*(k==='done'?-1:1)||a.name.localeCompare(b.name)});
+  const sum=l.reduce((a,c)=>a+(+c.credits||0),0);
+  return `<div class="grp"><h3>${label}<span>${l.length?`${l.length} class${l.length>1?'es':''}, ${sum} credits`:''}</span></h3>${l.map(c=>{
+   const dt=k==='now'&&c.end?'Ends '+fmt(c.end):c.start?(k==='planned'?'Starts ':'')+fmt(c.start):'';
+   return `<div class="row"><div><b>${esc(c.name)}</b><span class="soft note">${esc([c.code,c.notes].filter(Boolean).join(' · '))}</span></div><span class="soft when">${esc([c.term,dt].filter(Boolean).join(', ')||'No date yet')}</span><span class="soft cr">${has(c.credits)?esc(c.credits)+' cr':''}</span><span class="g">${k==='planned'?'':esc(c.grade||'–')}</span><button id="e${esc(c.id)}" data-form="course" data-id="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button></div>`}).join('')||`<p class="none">${{now:'No current classes added yet.',planned:'Add the classes you still need and the date you’ll take each one.',done:'Add finished classes with their grade and credits.'}[k]}</p>`}</div>`}).join('');
+ $('transcripts').innerHTML=`<h3>Transcripts</h3>${files('transcripts')||'<p class="none">Keep a photo or PDF of your transcript here.</p>'}<div class="acts" style="margin-top:8px">${up('transcripts','','Upload transcript')}</div>`;
+
+ const t=current()||{}, tid=t.id||'', sc=Object.keys(SEC).filter(k=>has(t[k])), low=sc.length>1?Math.min(...sc.map(k=>t[k])):-1;
+ $('teasBody').innerHTML=(T.length>1?`<div class="tabs">${T.map(x=>`<button id="t${esc(x.id)}" data-test="${esc(x.id)}" aria-pressed="${x.id===tid}">${esc(fmt(x.date)||'No date')}</button>`).join('')}</div>`:'')+
+ `<div class="total"><p class="big">${has(t.total)?esc(t.total)+'%':'–'}</p><div><b>Overall score</b><p class="soft">${t.date?(left(t.date)>0?'Test on ':'Taken ')+esc(fmt(t.date)):'No test date yet'}</p></div>${tid?`<button id="et" data-form="teas" data-id="${esc(tid)}">Edit scores</button>${up(tid,'','Upload score report')}`:''}</div>${tid?files(tid):''}
+ <div class="secs">${Object.entries(SEC).map(([k,s])=>{const w=t[k+'_w']||[],n=t[k+'_n'];return `<div class="sec"><div class="top"><div><h3>${s[0]}</h3>${has(t[k])&&t[k]===low?'<span class="tag">Lowest section</span>':''}</div><p class="big">${has(t[k])?esc(t[k])+'%':'–'}</p></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,+t[k]||0))}%"></i></div>
+ <div><b>Where I was weak</b>${w.length?`<div class="chips" style="margin-top:8px">${w.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${n?`<p class="note" style="margin-top:8px">${esc(n)}</p>`:''}${!w.length&&!n?'<p class="soft">Nothing added yet.</p>':''}</div>${tid?files(tid,k):''}<div class="acts"><button id="w${k}" data-form="weak" data-sec="${k}" data-id="${esc(tid)}">${w.length||n?'Edit':'Add'} weak spots</button>${up(tid,k,'Upload file')}</div></div>`}).join('')}</div>`;
+
+ const card=c=>{const want=c.status==='want',d=c.expires?left(c.expires):null;return `<article class="card ${want?'want':''}"><div class="face"><h3>${esc(c.name)}</h3><div>${want?'<span class="tag">Want to get</span>':d===null?'No expiry date added':`<span class="${d<90?'tag':''}">${until(d)}</span>`}</div></div><div class="body"><div class="dates">${want?`<div><span>Planned for</span><b>${esc(fmt(c.plan)||'Not set')}</b></div>`:`<div><span>Got it</span><b>${esc(fmt(c.issued)||'Not set')}</b></div><div><span>Expires</span><b>${esc(fmt(c.expires)||'Not set')}</b></div>`}</div>${c.org?`<p class="soft">${esc(c.org)}</p>`:''}${c.notes?`<p class="note">${esc(c.notes)}</p>`:''}${files(c.id)}<div class="acts"><button id="e${esc(c.id)}" data-form="cert" data-id="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button>${up(c.id,'','Upload card')}</div></div></article>`};
+ const bls=K.some(c=>/\bbls\b|basic life/i.test(c.name));
+ $('certList').innerHTML=(bls?'':`<article class="card"><div class="face"><h3>Basic Life Support (BLS)</h3><div>Not filled in yet</div></div><div class="body"><div class="dates"><div><span>Got it</span><b>–</b></div><div><span>Expires</span><b>–</b></div></div><div class="acts"><button id="addBls" data-form="cert" data-name="Basic Life Support (BLS)">Add my BLS dates</button></div></div></article>`)+
+ K.sort((a,b)=>(a.status==='want')-(b.status==='want')||((a.expires||'9')<(b.expires||'9')?-1:1)).map(card).join('');
+ if(foc&&!$('dlg').open&&document.activeElement?.id!==foc)$(foc)?.focus({preventScroll:true});
+}
+
+function values(){const v={};for(const [k,,ty] of open.fields){const e=$('f-'+k);if(ty==='two')continue;v[k]=ty==='chips'?[...document.querySelectorAll('[name=chip]:checked')].map(x=>x.value):ty==='check'?e.checked:ty==='number'?(e.value===''?'':+e.value):e.value.trim()}return v}
+function toggle(){const v=values();for(const [k,,,o] of open.fields)if(o?.when)$('w-'+k).hidden=!o.when(v)}
+function show(form,id,sec,vals){
+ const d=vals||{status:form==='cert'?'have':'now',...(docs.get(id)||{})}, fields=form==='weak'?[[sec+'_w','Tick what to work on','chips',{opts:SEC[sec][1]}],[sec+'_n','Notes','area',{hint:'Topics you missed, what to study, anything from your report.'}]]:F[form].f;
+ open={form,id:id||'',sec,fields};
+ $('dt').textContent=form==='weak'?SEC[sec][0]+' weak spots':form==='settings'?F[form].t:(docs.has(id)?'Edit ':'Add a ')+F[form].t;
+ $('form').innerHTML=fields.map(([k,l,ty,o={}])=>{const i='f-'+k,h=o.hint?`<small>${o.hint}</small>`:'',v=d[k];let c;
+  if(ty==='check')c=`<label class="ck"><input type="checkbox" id="${i}" ${v?'checked':''}>${l}</label>`;
+  else if(ty==='chips')c=`<fieldset><legend>${l}</legend>${o.opts.map((x,n)=>`<label class="ck"><input type="checkbox" name="chip" id="${i}${n}" value="${esc(x)}" ${(v||[]).includes(x)?'checked':''}>${x}</label>`).join('')}</fieldset>`;
+  else if(ty==='two')c=`<button type="button" id="two">Set expiry to 2 years after I got it</button><p class="soft" style="margin-top:6px">BLS usually lasts 2 years. Go by the date printed on your card.</p>`;
+  else c=`<label for="${i}">${l}${h}</label>`+(ty==='select'?`<select id="${i}">${o.opts.map(([a,b])=>`<option value="${esc(a)}" ${a===(v||'')?'selected':''}>${b}</option>`).join('')}</select>`:ty==='area'?`<textarea id="${i}">${esc(v)}</textarea>`:`<input id="${i}" type="${ty}" value="${esc(v)}" ${o.req?'required':''} ${ty==='number'?`min="0" max="${o.max}" step="${o.step}" inputmode="decimal"`:''}>`);
+  return `<div id="w-${k}" class="${o.half?'half':''}">${c}</div>`}).join('')+
+  `<p id="err" role="alert"></p><div class="acts"><button class="main" id="save">Save</button><button type="button" id="cancel">Cancel</button>${docs.has(id)&&!['settings','weak'].includes(form)?'<button type="button" id="del">Delete</button>':''}</div>`;
+ toggle();if(!$('dlg').open)$('dlg').showModal();
+}
+const ready=()=>{if(path&&loaded)return true;say('Your saved info isn’t connected, so nothing can be saved right now.');return false};
+const put=(id,d)=>db.doc(path+'/'+id).set(d);
+async function rmFile(f){await db.doc(path+'/'+f.id).delete();try{await assets?.delete(f.asset)}catch{}}
+
+$('form').addEventListener('change',toggle);
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(!ready()){$('err').textContent='Not saved: your saved info isn’t connected.';return}
+ const v=values(),o=open;
+ if(o.form==='cert'&&v.status!=='want'&&v.issued&&v.expires&&v.expires<v.issued||o.form==='course'&&v.start&&v.end&&v.end<v.start){$('err').textContent='The later date comes before the first one. Check both dates.';return}
+ if(o.form==='course'&&v.status==='planned')v.grade='';
+ const id=o.id||(o.id=uid()),b=$('save');b.disabled=true;b.textContent='Saving…';
+ try{await put(id,{...(docs.get(id)||{}),...v,kind:o.form==='weak'?'teas':o.form});if(o.form==='teas')sel=id;$('dlg').close();render();say('Saved')}
+ catch(x){$('err').textContent='That didn’t save. Check your connection and try again.';b.disabled=false;b.textContent='Save'}});
+$('dlg').addEventListener('close',()=>{open=null;if(back)$(back)?.focus({preventScroll:true})});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.form){if(!loaded)return ready();back=b.id;show(s.form,s.id,s.sec,s.name?{name:s.name,status:'have'}:null)}
+ else if(s.test){sel=s.test;render()}
+ else if(s.up!==undefined){if(!ready())return;if(!assets)return say('Uploads aren’t available here. Open the page from your own Claude account.');pick={parent:s.up,sec:s.sec};$('picker').click()}
+ else if(s.del){if(!s.sure){s.sure=1;b.textContent='Delete for good?';return}if(!ready())return;b.disabled=true;try{await rmFile({id:s.del,...docs.get(s.del)});say('File deleted')}catch{b.disabled=false;say('That didn’t delete. Try again.')}}
+ else if(b.id==='cancel')$('dlg').close();
+ else if(b.id==='two'){const d=day($('f-issued').value);if(!d){$('err').textContent='Fill in the date you got it first.';return}d.setFullYear(d.getFullYear()+2);$('f-expires').value=iso(d);$('err').textContent='';$('f-expires').dispatchEvent(new Event('input',{bubbles:true}))}
+ else if(b.id==='del'){const l=kind('file').filter(f=>f.parent===open.id);if(!s.sure){s.sure=1;b.textContent=l.length?`Delete this and its ${l.length} file${l.length>1?'s':''}?`:'Delete for good?';return}
+  if(!ready())return;b.disabled=true;try{for(const f of l)await rmFile(f);await db.doc(path+'/'+open.id).delete();$('dlg').close();say('Deleted')}catch{b.disabled=false;$('err').textContent='That didn’t delete. Try again.'}}
+});
+$('picker').addEventListener('change',async e=>{const l=[...e.target.files],p=pick;e.target.value='';if(!l.length||!p||!ready())return;let ok=0,why='';
+ for(const f of l){say(`Uploading ${f.name}…`,true);let a;
+  try{if(f.size>32*1048576)throw Error(f.name+' is over 32 MB.');a=await assets.upload(f);
+   if(!p.parent){const id=uid();await put(id,{kind:'teas',date:''});p.parent=sel=id}
+   await put(uid(),{kind:'file',asset:a.id,name:f.name,type:f.type,parent:p.parent,sec:p.sec||''});ok++}
+  catch(x){why=x?.message||'Try again.';if(a)try{await assets.delete(a.id)}catch{}}}
+ say(why?`${ok} of ${l.length} uploaded. ${why}`:ok>1?`${ok} files uploaded`:'File uploaded')});
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({sel,open:open&&{form:open.form,id:open.id,sec:open.sec,vals:values()}}));
+let draft=null;const restore=d=>{sel=d?.sel||null;draft=d?.open||null;if(loaded)resume()};
+const resume=()=>{if(draft){const o=draft;draft=null;show(o.form,o.id,o.sec,o.vals)}};
+hot?.ready?hot.ready(restore):restore(hot?.data);
+render();
+(async()=>{
+ const off=m=>{$('state').textContent=m;$('state').hidden=false};
+ const timer=setTimeout(()=>{if(!loaded)off('Still connecting to your saved info. If this stays, open the page from claude.ai while signed in.')},10000);
+ try{
+  if(!window.claude?.use)return off('Open this page from claude.ai to save your info.');
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);claude.use('assets').then(a=>assets=a);
+  const id=u&&await u.id();if(!d||!id)return off('Sign in to Claude to save your info here.');
+  db=d;path='data/users/'+id;
+  db.collection(path).onSnapshot(s=>{docs=new Map(s.docs.map(x=>[x.id,x.data()]));if(!loaded&&s.metadata?.fromCache&&!s.docs.length)return;loaded=true;clearTimeout(timer);$('state').hidden=true;render();resume()},()=>{loaded=false;off('Your saved info couldn’t load. Reload the page to try again.')});
+ }catch{off('Your saved info couldn’t load. Reload the page to try again.')}
+ finally{if(!path)clearTimeout(timer)}
+})();
+}
+</script></body></html>
