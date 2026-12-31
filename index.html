@@ -283,7 +283,7 @@ function show(form,id,sec,vals){
 }
 const ready=()=>{if(path&&loaded)return true;say('Your saved info isn’t connected, so nothing can be saved right now.');return false};
 const put=(id,d)=>db.doc(path+'/'+id).set(d);
-async function rmFile(f){await db.doc(path+'/'+f.id).delete();try{await assets?.delete(f.asset)}catch{}}
+async function rmFile(f){await db.doc(path+'/'+f.id).delete();if([...docs].some(([i,d])=>i!==f.id&&d.asset===f.asset))return;try{await assets?.delete(f.asset)}catch{}}
 
 $('form').addEventListener('change',toggle);
 $('chkBody').addEventListener('change',async e=>{const k=e.target.id.slice(2),old=docs.get('checks');if(!ready())return render();const n={...(old||{}),kind:'checks',[k]:e.target.checked};docs.set('checks',n);render();
