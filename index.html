@@ -193,7 +193,7 @@ const TLR=[['Dosage Calculations','RNSG 1008, 2 years from the start of its seme
 function points(){
  const S=conf(),got={},used=new Set();
  for(const c of kind('course')){const k=codeOf(c),v=PTS[c.grade]??(c.grade==='TR'?2:-1);if(k&&c.status==='done'&&v>=2&&!(got[k]?.v>=v))got[k]={v,k,c}}
- const best=l=>l.map(k=>got[k]).filter(Boolean).sort((a,b)=>b.v-a.v)[0], sp=x=>x?Math.max(0,Math.floor(x.v)-1):0;
+ const best=l=>l.map(k=>got[k]).filter(Boolean).sort((a,b)=>b.v-a.v)[0], sp=x=>x&&x.v>=3?Math.floor(x.v)-1:0;
  const pre=PRE.map(l=>best(l)), gl=pre.filter(x=>x&&x.c.grade!=='TR'), g=gpa(gl.map(x=>({...x.c,skip:false})));
  pre.forEach(x=>x&&used.add(x.k));const preOk=pre.every(Boolean)&&+g>=3;
  const inB=k=>BSN.some(l=>l.includes(k));
@@ -312,8 +312,8 @@ function render(){
  const line=(l,n,m,t)=>`<div class="pt"><b>${l}</b><b class="n">${n} of ${m}</b><div class="bar"><i style="width:${n/m*100}%"></i></div><p class="soft">${t}</p></div>`;
  const T5=Q.t?(Q.low?'A section is under 55%, so this test can’t be used.':Object.entries(SEC).map(([k,x])=>`${x[0]} ${band(Q.t[k])}`).join(', ')+'.'):tests().some(x=>has(x.total))?'Your overall score doesn’t give points. Add your four section scores to see them. Each needs at least 55%.':'Up to 5 points a section once you add scores. You need at least 55% in all four.';
  $('ptsBody').innerHTML=`<p class="big" style="font-size:clamp(40px,7vw,64px)">${Q.total} of 59 points</p><div class="scale"><div class="bar"><i style="width:${pc(Q.total)}%"></i></div>${has(S.goalPts)?`<u style="left:${pc(S.goalPts)}%"><span>Goal ${esc(S.goalPts)}</span></u>`:''}</div>
- <div class="pts">${line('Prerequisite GPA',Q.gpa,5,Q.g?`${Q.g} from ${esc(names(Q.pre))}. ${Q.preOk?'':'All four need a C or better and a 3.0 GPA before you can apply.'}`:'Add your four prerequisite classes.')}
- ${line('Support classes',Q.sup,12,Q.supL.map(([n,x])=>`${n}: ${x?`${esc(x.k)} ${esc(x.c.grade)} = ${Q.sp(x)}`:'not done'}`).join('. ')+'. An A is 3, a B is 2.'+(Q.supL[3][1]?' Ask advising if your humanities class counts.':''))}
+ <div class="pts">${line('Prerequisite GPA',Q.gpa,5,Q.g?`${Q.g} from ${esc(names(Q.pre))}. 3.0 to 3.49 is 4 points, 3.5 or higher is 5. ${Q.preOk?'':'All four need a C or better and a 3.0 GPA before you can apply.'}`:'Add your four prerequisite classes.')}
+ ${line('Support classes',Q.sup,12,Q.supL.map(([n,x])=>`${n}: ${x?`${esc(x.k)} ${esc(x.c.grade)} = ${Q.sp(x)}`:'not done'}`).join('. ')+'. An A is 3, a B is 2, a C is 0.'+(Q.supL[3][1]?' Ask advising if your humanities class counts.':''))}
  ${line('TEAS',Q.teas,20,T5)}
  ${line('Phi Theta Kappa and work credential',Q.ext,3,'Phi Theta Kappa is 1. A health job with a credential and proof is 2.')}
  ${line('RN to BSN classes',Q.bsn,19,'1 point each for a C or better. A class can only count in one place.')}
