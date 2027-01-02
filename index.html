@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Dallas College nursing tracker</title>
-<meta name="claude:search" content="A personal tracker for applying to the Dallas College Associate Degree Nursing program. It compares January and August 2028 start timelines and what expires for each, estimates admission points out of 59 from saved classes and TEAS scores, and holds an application checklist, GPA, planned classes, TEAS weak spots, vaccination and physical exam records with uploads, and BLS and other certifications with expiry dates. Wine-red header, ruled lists and wallet-style cards. Also known as a nursing school application checklist or points calculator.">
+<meta name="claude:search" content="A personal tracker for applying to the Dallas College Associate Degree Nursing program. It compares January and August 2028 timelines, estimates admission points out of 59 with a road to the goal, and holds classes, TEAS scores, vaccines, BLS and a folder of application papers. It has a one-day errand view and a calendar file of dates. Sunset colors in plum, coral and amber with a setting sun. Also known as a nursing school application checklist or points calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f15);--ink:light-dark(#2b1019,#fbeef1);--soft:light-dark(#6d4a56,#d3b1bc);--wine:light-dark(#7a1b3b,#5a1029);--link:light-dark(#7a1b3b,#ffb3c6);--pink:light-dark(#fbe6ea,#351a25);--line:light-dark(#e6c9d1,#573040);--gold:#ffd042;--field:light-dark(#fff,#1d0f15)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#fffaf5;--ink:#3a1530;--soft:#7a4659;--wine:#8f2452;--sun:linear-gradient(120deg,#6b1d54,#a82a4c 55%,#c2410c);--link:#a8264b;--pink:#ffe7d6;--line:#f2c7b0;--gold:#ffb638;--field:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;font-weight:700}
 h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(28px,4vw,36px)}h3{font-size:20px}
 p{margin:0}[hidden]{display:none!important}
 .band{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1180px)/2),4vw)}
-header{background:var(--wine);color:#fff}
+header{background:linear-gradient(180deg,#3d1550,#8f2452 52%,#bb3a1c);color:#fff}header.band{padding-bottom:0}.sky{display:block;height:96px;margin:18px calc(50% - 50vw) 0;width:100vw}
 header a{color:#fff}
 .figs{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:24px;margin-top:28px;align-items:end}
 .figs>div{border-top:2px solid #ffffff59;padding-top:12px;align-self:stretch}
@@ -24,7 +23,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:20px}nav a{padding:10px 
 .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .soft{color:var(--soft);font-size:15px}
 button,.btn{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--link);cursor:pointer}
-button.main{background:var(--gold);border-color:var(--gold);color:#2b1019}
+button.main{background:var(--gold);border-color:var(--gold);color:#3a1530}
 button:hover{border-color:var(--link)}button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}header :focus-visible{outline-color:var(--gold)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
@@ -37,8 +36,8 @@ button:hover{border-color:var(--link)}button:disabled{opacity:.55;cursor:default
 .secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .sec{background:var(--bg);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .sec .top{display:flex;justify-content:space-between;align-items:end;gap:10px}.sec .big{font-size:40px;flex:none}
-.bar{height:12px;border-radius:6px;background:var(--pink);overflow:hidden}.bar i{display:block;height:100%;background:var(--link);border-radius:6px}
-.tag{display:inline-block;background:var(--gold);color:#2b1019;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px}
+.bar{height:12px;border-radius:6px;background:var(--pink);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a8264b,#ee6c2f);border-radius:6px}
+.tag{display:inline-block;background:var(--gold);color:#3a1530;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1.5px solid var(--link);border-radius:99px;padding:3px 12px;font-size:15px}
 .note{white-space:pre-wrap;overflow-wrap:anywhere}.sec .acts{margin-top:auto}
 .files{list-style:none;margin:0;padding:0}.files li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
@@ -46,61 +45,68 @@ button:hover{border-color:var(--link)}button:disabled{opacity:.55;cursor:default
 .pts{display:grid;gap:18px;margin-top:22px}.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:end}.pt .bar,.pt p{grid-column:1/-1}.pt b.n{font:700 24px Gabarito,sans-serif}
 .scale{position:relative;margin:12px 0 34px}.scale .bar{height:26px;border-radius:8px}.scale .bar i{border-radius:8px}.scale u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink);text-decoration:none}.scale u span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:600}
 .chips .on{background:var(--link);color:var(--bg);font-weight:600}
-.todo{list-style:none;margin:0;padding:0}.todo li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.todo input{width:24px;height:24px;margin:1px 0 0;accent-color:#7a1b3b}.todo label{font-size:16px;cursor:pointer}.todo .soft{display:block}.todo .tag{margin-top:4px}
+.todo{list-style:none;margin:0;padding:0}.todo li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.todo input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--link)}.todo label{font-size:16px;cursor:pointer}.todo .soft{display:block}.todo .tag{margin-top:4px}
 .vx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:10px 20px;padding:18px 0;border-bottom:1px solid var(--line)}.vx .files{grid-column:1/-1}.vx .acts{align-self:center}
-.phys{background:var(--wine);color:#fff;border-radius:16px;padding:22px;margin-bottom:22px;display:grid;gap:12px}.phys button,.phys a{color:#fff}.phys button:hover{border-color:#fff}.phys .big{font-size:clamp(26px,4vw,36px)}.phys button.main{color:#2b1019}
+.phys{background:var(--sun);color:#fff;border-radius:16px;padding:22px;margin-bottom:22px;display:grid;gap:12px}.phys button,.phys a{color:#fff}.phys button:hover{border-color:#fff}.phys .big{font-size:clamp(26px,4vw,36px)}.phys button.main{color:#3a1530}
 .tl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}.tl h3 small{display:block;font:500 15px/1.4 Figtree,sans-serif;color:var(--soft);margin-top:4px}.tl.hd{border-bottom:2px solid var(--link)}.tl .m{display:none}.tl p{font-size:15px;margin-top:3px}
-.st{display:inline-block;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px}.st.good{background:var(--link);color:var(--bg)}.st.todo{box-shadow:inset 0 0 0 1.5px var(--link)}.st.bad{background:var(--gold);color:#2b1019}
+.st{display:inline-block;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px}.st.good{background:var(--link);color:var(--bg)}.st.todo{box-shadow:inset 0 0 0 1.5px var(--link)}.st.bad{background:var(--gold);color:#3a1530}
 .both{background:var(--bg);border-radius:14px;padding:18px 20px;margin-top:22px;display:grid;gap:8px}
-.need{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.need li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}.need li>i{width:22px;height:22px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;font:700 13px/22px Figtree,sans-serif;text-align:center}.need li.ok>i{background:var(--link);color:var(--bg);box-shadow:none}.phys .need li.ok>i{background:#fff;color:#7a1b3b}.need small{display:block;font-size:14px;color:var(--soft)}.phys .need small{color:#fff}.nh{font-weight:600;margin-top:10px}.both+.secs,.both+.cards,.both+div{margin-top:22px}
+.need{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.need li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}.need li>i{width:22px;height:22px;margin-top:1px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;font:700 13px/22px Figtree,sans-serif;text-align:center}.need li.ok>i{background:var(--link);color:var(--bg);box-shadow:none}.phys .need li.ok>i{background:#fff;color:var(--wine)}.need small{display:block;font-size:14px;color:var(--soft)}.phys .need small{color:#fff}.nh{font-weight:600;margin-top:10px}.both+.secs,.both+.cards,.both+div{margin-top:22px}
 .due{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:0 0 20px;padding:0;list-style:none}.due li{border-top:2px solid var(--link);padding-top:8px}.due span{display:block;font-size:15px}.due b{display:block;font:700 20px/1.2 Gabarito,sans-serif}.due small{font-size:14px;color:var(--soft)}
 .cb{border:1.5px solid var(--line);border-radius:12px;padding:12px 12px 4px;display:flex;flex-direction:column;justify-content:space-between}.cb button{margin:10px 0 8px}.cb.on{border-color:var(--link);background:var(--pink)}
+.road{margin-top:30px}.road .bar{display:flex;height:30px;border-radius:9px;background:var(--pink)}.road .bar i{border-radius:0;flex:none}.road .bar i.pl{background:repeating-linear-gradient(135deg,#ffb638 0 7px,#ffd48a 7px 14px);border-left:2px solid var(--bg)}
+.road ol{list-style:none;margin:16px 0 0;padding:0}.road li{display:grid;grid-template-columns:26px minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.road li>i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #ee6c2f;font:700 14px/24px Figtree,sans-serif;text-align:center}.road li.ok>i{background:var(--link);color:#fff;box-shadow:none}.road li b.t{font:700 24px Gabarito,sans-serif;text-align:right}
+.fo{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.fo .files{grid-column:2/-1}.fo .st{justify-self:start}.st.sign{background:#ee6c2f;color:#3a1530}.fo select{width:auto;margin:0}
+#dayDlg{width:min(680px,calc(100% - 24px))}#dayDlg .stop{border-top:2px solid var(--link);padding:16px 0 20px;display:grid;gap:10px}#dayDlg .stop.ok h3{text-decoration:line-through;color:var(--soft)}.say{background:#ffdc9a;border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-weight:600}
+.cf{position:fixed;top:-24px;width:10px;height:16px;z-index:9;pointer-events:none;animation:cf 2.8s ease-in forwards}@keyframes cf{to{transform:translate(var(--x),108vh) rotate(var(--r))}}@media(prefers-reduced-motion:reduce){.cf{display:none}}
 .nx{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}.nx .when b{display:block;font:700 22px/1.1 Gabarito,sans-serif;margin-bottom:6px}.nx ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.nx li{display:flex;gap:12px;align-items:center;justify-content:space-between}.nx li p{font-size:15px}.nx li>.acts{flex:none;justify-content:flex-end}
 .plan{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--link)}
-.calc{margin-top:32px}.calc .in{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px;margin:12px 0 20px}.calc .out{position:sticky;bottom:70px;background:var(--wine);color:#fff;border-radius:14px;padding:14px 20px;margin-top:8px;padding-right:20px}.calc .out .big{font-size:34px}@media(max-width:760px){.calc .out{padding:10px 14px}.calc .out .big{font-size:24px}.calc .out p:nth-child(n+3){display:none}}
-#qBtn{position:fixed;right:16px;bottom:16px;z-index:4;background:var(--gold);color:#2b1019;border-color:#2b1019;box-shadow:0 4px 14px #0004}
-#notes{width:min(860px,calc(100% - 24px))}#notes .head{flex-wrap:nowrap}#notes h2{font-size:24px}#notes .stick b{white-space:pre-wrap}.stick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0}.stick>div{background:#ffe58a;color:#2b1019;padding:16px;border-radius:3px 3px 18px 3px;box-shadow:0 3px 8px #0003;display:flex;flex-direction:column;gap:10px}.stick>div.ans{background:#d9efc2}.stick b{overflow-wrap:anywhere}.stick label{font-size:14px}.stick textarea{background:#ffffffa8;color:#2b1019;border-color:#2b101966;min-height:84px}.stick button{color:#2b1019;border-color:#2b101966;align-self:start;margin-top:auto}
+.calc{margin-top:32px}.calc .in{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px;margin:12px 0 20px}.calc .out{position:sticky;bottom:70px;background:var(--sun);color:#fff;border-radius:14px;padding:14px 20px;margin-top:8px;padding-right:20px}.calc .out .big{font-size:34px}@media(max-width:760px){.calc .out{padding:10px 14px}.calc .out .big{font-size:24px}.calc .out p:nth-child(n+3){display:none}}
+#qBtn{position:fixed;right:16px;bottom:16px;z-index:4;background:var(--gold);color:#3a1530;border-color:#3a1530;box-shadow:0 4px 14px #0004}
+#notes{width:min(860px,calc(100% - 24px))}#notes .head{flex-wrap:nowrap}#notes h2{font-size:24px}#notes .stick b{white-space:pre-wrap}.stick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0}.stick>div{background:#ffdc9a;color:#3a1530;padding:16px;border-radius:3px 3px 18px 3px;box-shadow:0 3px 8px #0003;display:flex;flex-direction:column;gap:10px}.stick>div.ans{background:#ffcfc0}.stick b{overflow-wrap:anywhere}.stick label{font-size:14px}.stick textarea{background:#ffffffa8;color:#3a1530;border-color:#3a153066;min-height:84px}.stick button{color:#3a1530;border-color:#3a153066;align-self:start;margin-top:auto}
 body{padding-bottom:70px}
 footer{color:var(--soft);font-size:15px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.tabs [aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
 .total{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-bottom:20px}.total .big{font-size:52px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
 .card{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card>div{padding:18px 20px}.card .face{background:var(--wine);color:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.card>div{padding:18px 20px}.card .face{background:var(--sun);color:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .card.want .face{background:var(--pink);color:var(--ink)}
 .card .body{display:grid;gap:14px;flex:1;align-content:start}
 .dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dates b{display:block;font-size:18px}.dates span{color:var(--soft);font-size:14px}
-#state{background:var(--gold);color:#2b1019;padding:12px max(16px,4vw);font-weight:500}
+#state{background:var(--gold);color:#3a1530;padding:12px max(16px,4vw);font-weight:500}
 #toast{position:fixed;inset:auto 16px 16px;margin:auto auto 62px;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:5}
 dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:22px}
-dialog::backdrop{background:#1d0f15b3}
+dialog::backdrop{background:#3a1530b3}
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}form>*{grid-column:1/-1}form>.half{grid-column:auto}
 label,legend{font-weight:600;font-size:15px}label small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 11px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--soft);border-radius:9px}
 textarea{min-height:110px;resize:vertical}
-.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.ck input{width:22px;height:22px;accent-color:#7a1b3b;flex:none}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.ck input{width:22px;height:22px;accent-color:var(--link);flex:none}
 fieldset{border:0;padding:0;margin:0}#err{color:var(--link);font-weight:600}
-@media(max-width:760px){.nx{grid-template-columns:1fr}.nx .when{display:flex;gap:10px;align-items:center}.nx .when b{margin:0}.tl{grid-template-columns:1fr 1fr;gap:10px 16px}.tl>:first-child{grid-column:1/-1}.tl .m{display:block;font-size:14px;color:var(--soft)}.vx{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.secs{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) auto auto}.row .when{grid-column:1;grid-row:2}.row .cr{grid-column:2/4;grid-row:2;text-align:right}.row .g{grid-column:2;grid-row:1}.row button{grid-column:3;grid-row:1}}
+@media(max-width:760px){.fo{grid-template-columns:1fr}.fo .files{grid-column:1}.nx{grid-template-columns:1fr}.nx .when{display:flex;gap:10px;align-items:center}.nx .when b{margin:0}.tl{grid-template-columns:1fr 1fr;gap:10px 16px}.tl>:first-child{grid-column:1/-1}.tl .m{display:block;font-size:14px;color:var(--soft)}.vx{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.secs{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) auto auto}.row .when{grid-column:1;grid-row:2}.row .cr{grid-column:2/4;grid-row:2;text-align:right}.row .g{grid-column:2;grid-row:1}.row button{grid-column:3;grid-row:1}}
 @media(max-width:400px){form>.half{grid-column:1/-1}}
 </style></head><body>
 <div id="state" role="status">Loading your saved info…</div>
 <header class="band"><h1>My path to Dallas College nursing</h1><p id="sub" style="margin-top:10px"></p>
 <div class="figs" id="figs"></div>
-<nav><a href="#next">Up next</a><a href="#timelines">Timelines</a><a href="#points">Points</a><a href="#checklist">Checklist</a><a href="#classes">Classes</a><a href="#teas">TEAS</a><a href="#health">Vaccines and physical</a><a href="#certs">BLS and certifications</a></nav></header>
+<nav><a href="#next">Up next</a><a href="#timelines">Timelines</a><a href="#points">Points</a><a href="#checklist">Checklist</a><a href="#folder">Folder</a><a href="#classes">Classes</a><a href="#teas">TEAS</a><a href="#health">Vaccines and physical</a><a href="#certs">BLS and certifications</a></nav><svg class="sky" viewBox="0 0 1200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs><circle cx="600" cy="92" r="76" fill="#ffb638" opacity=".28"/><circle cx="600" cy="92" r="56" fill="url(#gs)"/><path d="M0 70Q150 44 300 66T620 74T900 60T1200 72V96H0Z" fill="#ee6c2f"/><path d="M0 84Q200 66 420 82T820 80T1200 86V96H0Z" fill="#5a1a4c"/></svg></header>
 <main>
-<section class="band" id="next"><div class="head"><div><h2>Up next</h2><p class="soft" id="today"></p></div><button id="addTask" data-form="task">Add my own</button></div><div id="nextBody"></div></section>
+<section class="band" id="next"><div class="head"><div><h2>Up next</h2><p class="soft" id="today"></p></div><div class="acts"><button id="ics">Add dates to my calendar</button><button id="addTask" data-form="task">Add my own</button></div></div><div id="nextBody"></div></section>
 <section class="band pink" id="timelines"><div class="head"><h2>January or August 2028</h2></div><p style="margin-bottom:10px">Pick which one the dates on the rest of this page follow.</p><div class="tabs" id="plans"></div><div id="tlBody"></div></section>
-<section class="band" id="points"><div class="head"><h2>My ADN points</h2><button id="ptsEdit" data-form="settings" data-id="settings">Goals and application date</button></div><div id="ptsBody"></div><div class="calc" id="calc"><h3>Points calculator</h3><p>Try out grades and TEAS scores to see what my total would be. This never changes my real points.</p><div id="calcIn"></div><div class="out" id="calcOut" role="status"></div></div></section>
+<section class="band" id="points"><div class="head"><h2>My ADN points</h2><button id="ptsEdit" data-form="settings" data-id="settings">Goals and application date</button></div><div id="ptsBody"></div><div class="road" id="road"></div><div class="calc" id="calc"><h3>Points calculator</h3><p>Try out grades and TEAS scores to see what my total would be. This never changes my real points.</p><div id="calcIn"></div><div class="out" id="calcOut" role="status"></div></div></section>
 <section class="band pink" id="checklist"><div class="head"><h2>Application checklist</h2><p id="chkN" class="soft"></p></div><ul class="todo" id="chkBody"></ul></section>
-<section class="band" id="classes"><div class="head"><h2>Classes</h2><div class="acts"><button id="gpaEdit" data-form="settings" data-id="settings">Transcript GPA</button><button class="main" id="addClass" data-form="course">Add a class</button></div></div><div style="max-width:520px;margin-bottom:22px"><label for="clsQ">Look up a class<input type="search" id="clsQ" placeholder="Name, code or term, like PHIL or Fall 2025" autocomplete="off"></label></div><div id="clsHit" role="status"></div><div id="clsNeed"></div><div id="courseList"></div><div id="transcripts" class="grp"></div></section>
-<section class="band pink" id="teas"><div class="head"><h2>TEAS</h2><button class="main" id="addTeas" data-form="teas">Add a test date or scores</button></div><div id="teasBody"></div></section>
-<section class="band" id="health"><div class="head"><h2>Vaccines and physical</h2></div><div id="physBody"></div>
+<section class="band" id="folder"><div class="head"><div><h2>Application folder</h2><p class="soft">Every paper I have to turn in. One missing paper can get the whole application thrown out.</p></div><p class="big" id="foN" style="font-size:26px"></p></div><div id="foBody"></div></section>
+<section class="band pink" id="classes"><div class="head"><h2>Classes</h2><div class="acts"><button id="gpaEdit" data-form="settings" data-id="settings">Transcript GPA</button><button class="main" id="addClass" data-form="course">Add a class</button></div></div><div style="max-width:520px;margin-bottom:22px"><label for="clsQ">Look up a class<input type="search" id="clsQ" placeholder="Name, code or term, like PHIL or Fall 2025" autocomplete="off"></label></div><div id="clsHit" role="status"></div><div id="clsNeed"></div><div id="courseList"></div><div id="transcripts" class="grp"></div></section>
+<section class="band" id="teas"><div class="head"><h2>TEAS</h2><button class="main" id="addTeas" data-form="teas">Add a test date or scores</button></div><div id="teasBody"></div></section>
+<section class="band pink" id="health"><div class="head"><h2>Vaccines and physical</h2></div><div id="physBody"></div>
 <p>Everything here gets uploaded to SurScan by the application deadline. School records aren’t accepted. Tap Edit on a vaccine to check off its signature or lab report.</p><div id="vaxBody" style="margin-top:8px"></div></section>
-<section class="band pink" id="certs"><div class="head"><h2>BLS and certifications</h2><button class="main" id="addCert" data-form="cert">Add a certification</button></div><div id="blsNeed"></div><div id="certList" class="cards"></div></section>
+<section class="band" id="certs"><div class="head"><h2>BLS and certifications</h2><button class="main" id="addCert" data-form="cert">Add a certification</button></div><div id="blsNeed"></div><div id="certList" class="cards"></div></section>
 <footer class="band">Personal tracker, not a Dallas College page. Rules come from the ADN packet for the Spring and Fall 2027 cycles and the immunization form dated 11/30/2023. Check for the newest versions before you apply. Points are an estimate until Dallas College evaluates your classes.</footer>
 </main>
 <input type="file" id="picker" multiple hidden accept="image/jpeg,image/png,image/webp,application/pdf">
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><form id="form"></form></dialog>
+<dialog id="dayDlg" aria-labelledby="dayT"><div class="head" style="flex-wrap:nowrap"><h2 id="dayT" style="font-size:26px"></h2><button id="dayX">Close</button></div><div id="dayBody"></div></dialog>
 <button id="qBtn">What to say</button>
 <dialog id="notes" aria-labelledby="nt"><div class="head" style="margin:0"><h2 id="nt">What to say</h2><button id="qClose">Close</button></div><p class="soft">Type what they tell you under each one. It saves by itself.</p><div id="stick"></div><h3 style="margin:18px 0 10px">Add a sticky note</h3><label for="qFor">Who it’s for<select id="qFor"><option value="">Success Coach</option><option value="clinic">Clinic</option></select></label><label for="qNew" style="display:block;margin-top:12px">What to say<textarea id="qNew" style="min-height:64px"></textarea></label><div class="acts" style="margin-top:10px"><button class="main" id="qAdd">Add a sticky note</button></div></dialog>
 <div id="toast" role="status" hidden></div>
@@ -143,8 +149,9 @@ const F={
   ['issued','Date I got it','date',{half:1,when:v=>v.status!=='want'}],['expires','Expires','date',{half:1,when:v=>v.status!=='want'}],['two','','two',{when:v=>v.status!=='want'}],['plan','Date I plan to get it','date',{when:v=>v.status==='want'}],['notes','Notes','area']]}
 };
 for(const k in VAX)F[k]={t:VAX[k][0],fix:1,f:[...VAX[k][2],NOTE]};
+F.trip={t:'Where and what to bring',fix:1,f:[['where','Where','area'],['bring','What to bring','area',{hint:'One thing per line.'}]]};
 F['vax-phys']={t:'Physical exam',fix:1,f:[D('appt','Appointment'),D('d1','Exam done on'),['formok','On the Dallas College form, signed by a doctor or nurse practitioner','check'],NOTE]};
-let docs=new Map(),db,assets,path,loaded=false,open=null,sel=null,pick=null,back=null,tt;
+let docs=new Map(),db,assets,dl,path,loaded=false,open=null,sel=null,pick=null,back=null,tt;
 const kind=k=>[...docs].filter(([,d])=>d.kind===k).map(([id,d])=>({id,...d}));
 const day=s=>s?new Date(s+'T12:00'):null, fmt=s=>s?day(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
 const left=s=>Math.round((day(s)-new Date().setHours(12,0,0,0))/864e5);
@@ -233,18 +240,55 @@ const DIRECT=['coach','trans','docs','apply','sur','ins'];
 let today=iso(new Date());
 const inDays=d=>{const n=left(d);return n===0?'Today':n===1?'Tomorrow':n>0?'In '+n+' days':'Date passed, pick a new one'};
 const due=l=>l.length?`<ul class="due">${l.map(([t,d])=>`<li><span>${t}</span><b>${esc(long(d))}</b><small>${inDays(d)}</small></li>`).join('')}</ul>`:'';
+function items(S,Q,all){
+ const bk=tests().filter(t=>t.date>=today&&!has(t.total)).map(t=>t.date).sort()[0],ap=(docs.get('vax-phys')||{}).appt;
+ return [...TODO.map(q=>({d:q[0]==='teas'&&bk||q[0]==='phys'&&ap||target(q[0],S),t:q[1],n:q[2],k:q[0],ok:isDone(q[0],S,Q)})),
+  ...kind('task').filter(x=>x.date).map(x=>({d:x.date,t:x.name,n:x.notes,id:x.id,ok:!!x.done})),
+  ...kind('course').filter(c=>c.status==='planned'&&c.start>=today).map(c=>({d:c.start,t:c.name+' starts',n:c.code,c:c.id}))].filter(x=>all||!x.ok).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
+const BRING={coach:['Student ID','My questions'],micro:['Student ID'],hepb:['ID','All my vaccine records'],titer:['ID','My vaccine records'],teas:['ID that matches my ATI account','My ATI login'],teas2:['ID that matches my ATI account','My ATI login'],bls:['ID'],phys:['ID','The blank Dallas College physical form','My vaccine records'],tb:['ID']};
+const SAYS={coach:'',hepb:'clinic'};
+let dayOn=null;
+function dayView(){
+ if(!dayOn||!$('dayDlg').open)return;const S=conf(),l=items(S,points(),1).filter(x=>x.d===dayOn),tk=(docs.get('day')||{}).t||{},n=left(dayOn);
+ $('dayT').textContent=(n===0?'Today, ':n===1?'Tomorrow, ':'')+day(dayOn).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ $('dayBody').innerHTML=l.map(x=>{const k=x.k||'',tr=docs.get('trip-'+k)||{},br=has(tr.bring)?tr.bring.split('\n').map(v=>v.trim()).filter(Boolean):BRING[k]||[],w=SAYS[k],say=w===undefined?[]:qs().filter(q=>(q.to||'')===w);
+  return `<div class="stop ${x.ok?'ok':''}"><h3>${esc(x.t)}</h3>${x.n?`<p class="soft note">${esc(x.n)}</p>`:''}${tr.where?`<div><p class="nh" style="margin:0">Where</p><p class="note">${esc(tr.where)}</p></div>`:''}${br.length?`<div><p class="nh" style="margin:0">Bring</p>${br.map((v,i)=>{const id=dayOn+'|'+k+'|'+v;return `<label class="ck"><input type="checkbox" id="db${k}${i}" data-tick="${esc(id)}" ${tk[id]?'checked':''}>${esc(v)}</label>`}).join('')}</div>`:''}${say.length?`<div style="display:grid;gap:8px"><p class="nh" style="margin:0">Say</p>${say.map(q=>`<div class="say">${esc(q.q)}</div>`).join('')}</div>`:''}<div class="acts">${x.c?'':`<button class="main" id="dd${esc(k||x.id)}" ${x.ok?`data-undo="${k}"`:`data-fin="${k}"`} data-task="${esc(x.id||'')}">${x.ok?'Done ✓ Undo':'Done'}</button>`}${say.length?`<button id="dn${k}" data-notes="${w||'coach'}">Write what they said</button>`:''}${k&&BRING[k]?`<button id="de${k}" data-trip="${k}">Edit place and list</button>`:''}</div></div>`}).join('')||'<p class="none">Nothing on this day.</p>'}
+const party=big=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const box=[...document.querySelectorAll('dialog[open]')].pop()||document.body,c=['#ffb638','#ee6c2f','#a8264b','#6b1d54','#ff8f70'];for(let i=0;i<(big?140:60);i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};--x:${Math.random()*160-80}px;--r:${Math.random()*1400-700}deg;animation-delay:${Math.random()*(big?1.4:.5)}s`;box.append(e);setTimeout(()=>e.remove(),4600)}};
+function ics(S,Q){
+ const x=t=>String(t||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1'),c=s=>s.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]|\.\d+/g,''),nextD=s=>{const d=day(s);d.setDate(d.getDate()+1);return iso(d)};
+ const fold=l=>{let o='',n=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(n+b>73){o+='\r\n ';n=1}o+=ch;n+=b}return o};
+ const est=S.sure?'':' (my estimate, check the date)';
+ const l=[...items(S,Q).map(i=>({...i,u:i.k||i.id||i.c})),...(isDone('apply',S,Q)?[]:[{d:S.deadline,t:'LAST DAY to apply for nursing'+est,n:'Everything has to be in Workday and SurScan. No late applications.',u:'deadline'}])].filter(i=>i.d>=today);
+ const al=(t,m)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(m),'TRIGGER:'+t,'END:VALARM'];
+ return {n:l.length,text:['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nursing tracker//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Nursing school',...l.flatMap(i=>['BEGIN:VEVENT','UID:'+i.u+'-'+S.pk+'@nursing-tracker','SEQUENCE:'+Math.floor(Date.now()/6e4-3e7),'DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+c(i.d),'DTEND;VALUE=DATE:'+c(nextD(i.d)),'SUMMARY:'+x(i.t),...(i.n?['DESCRIPTION:'+x(i.n)]:[]),'TRANSP:TRANSPARENT',...(left(i.d)>7?al('-P6DT15H','In 1 week: '+i.t):[]),...al('-PT15H','Tomorrow: '+i.t),'END:VEVENT']),'END:VCALENDAR',''].map(fold).join('\r\n')}}
+function road(S,Q){
+ const sup=['BIOL 2402','BIOL 2420','PSYC 2301'],goal=+S.goalPts||0,tg=band(+S.goalSec||71)*4,pl=plans(),steps=[];
+ const nm=k=>NAMES[k]||k,w=k=>sup.includes(k)?3:1;
+ const won=Object.keys(pl).filter(k=>pl[k]&&Q.got[k]).map(k=>({t:nm(k),n:'Final grade '+Q.got[k].c.grade,ok:1}));
+ if(Q.teas)won.push({t:'TEAS',n:Q.teas+' points',ok:1});
+ for(const k of Object.keys(sim.g).filter(k=>sim.g[k]&&!PRE.some(l=>l.includes(k))))steps.push({t:nm(k),p:w(k),n:w(k)===3?'With an A':'With a C or better',d:when(kind('course').find(c=>codeOf(c)===k&&c.status!=='done')||{})||(kind('course').some(c=>codeOf(c)===k&&c.status==='now')?'0':'9')});
+ if(tg>Q.teas)steps.push({t:'TEAS',p:tg-Q.teas,n:`${+S.goalSec||71}% or higher in all four sections`,d:target('teas',S)});
+ steps.sort((a,b)=>a.d<b.d?-1:1);let t=Q.total;const end=t+steps.reduce((a,x)=>a+x.p,0),m=Math.max(goal,end,1);
+ $('road').innerHTML=`<h3 style="font-size:26px">${goal?'Road to '+goal:'My road'}</h3><p style="margin:6px 0 12px">${goal&&Q.total>=goal?'<b>I made my goal!</b>':`I have <b>${Q.total}</b> for real.${goal?` If my whole plan works out, I’d have <b>${end}</b>${end>=goal?end>goal?`, ${end-goal} more than my goal.`:', right at my goal.':`, ${goal-end} short of my goal. Another class would help.`}`:''}`}</p>
+ <div class="bar" role="img" aria-label="${Q.total} points earned, ${end-Q.total} more planned"><i style="width:${Q.total/m*100}%"></i>${steps.map(x=>`<i class="pl" style="width:${x.p/m*100}%"></i>`).join('')}</div><p class="soft" style="margin-top:6px">Solid is earned. Striped is planned, and it doesn’t count until I get the grade or score.</p>
+ <ol><li class="ok"><i>✓</i><b>What I have now</b><span></span><b class="t">${Q.total}</b></li>${won.map(x=>`<li class="ok"><i>✓</i><div><b>${esc(x.t)}</b><p class="soft">${esc(x.n)}, already counted</p></div><span></span><span></span></li>`).join('')}${steps.map(x=>{t+=x.p;return `<li><i></i><div><b>${esc(x.t)}</b><p class="soft">${esc(x.n)}</p></div><span class="tag">+${x.p}</span><b class="t">${t}</b></li>`}).join('')}</ol>`}
+const PAPER=[['id','Texas driver’s license or state ID','A copy of both sides. Keep it off this page.'],['ssc','Signed Social Security card','A copy of both sides. Keep it off this page.'],['dip','High school diploma, transcript or GED','',1],['teas','Official TEAS score report','It has to show all four sections, each 55% or higher.',1],['adv','Advising report showing RNSG 1008 as CP','My Success Coach can help me get this.',1],['let','Letter of standing','Only if I was in another nursing program.',1]];
+const ST={have:['good','Have it'],sign:['sign','Needs a signature'],miss:['bad','Missing'],na:['todo','Doesn’t apply']};
+function folder(S,Q){
+ const f=docs.get('folder')||{},bl=kind('cert').find(c=>/\bbls\b|basic life/i.test(c.name)),row=(t,n,st,x='',fl='')=>`<div class="fo"><span class="st ${ST[st][0]}">${ST[st][1]}</span><div><b>${t}</b>${n?`<p class="soft">${n}</p>`:''}</div>${x||'<span></span>'}${fl}</div>`;
+ const A=PAPER.map(([k,t,n,u])=>{const bad=k==='teas'&&(!Q.t||Q.low),st=bad?'miss':f[k]||'miss';return {st,h:row(t,bad?'I need 55% or higher in every section first. Retake '+esc(long(target('teas',S)))+'.':n,st,`<div class="acts">${bad?'':`<select id="fs${k}" data-paper="${k}" aria-label="Status of ${esc(t)}">${Object.entries(ST).map(([v,z])=>`<option value="${v}" ${v===st?'selected':''}>${z[1]}</option>`).join('')}</select>`}${u?up('paper-'+k,'','Upload copy'):''}</div>`,u?files('paper-'+k):'')}});
+ const H=[...['vax-hepb','vax-mmr','vax-var','vax-tdap','vax-tb'].map(k=>[k,VAX[k][0],reqs(k,S)]),['vax-phys','Physical exam form',reqs('vax-phys',S)],['bls','BLS card',[[!!bl&&bl.status!=='want'&&bl.expires>shift(S.begin,4),'A card that lasts past '+mon(shift(S.begin,4))],[!!bl&&kind('file').some(x=>x.parent===bl.id),'A copy saved here']]]].map(([k,t,q])=>{const no=q.filter(x=>!x[0]),sg=no.length&&no.every(x=>/signature|signed/i.test(x[1]));const st=!no.length?'have':sg?'sign':'miss';return {st,h:row(t,no.length?'Still need: '+no.map(x=>x[1].charAt(0).toLowerCase()+x[1].slice(1)).join('; ')+'.':'Ready to upload.',st,`<a href="#${k==='bls'?'certs':'health'}" style="color:var(--link);font-weight:600">See details</a>`)}});
+ const all=[...A,...H].filter(x=>x.st!=='na'),n=all.filter(x=>x.st==='have').length;$('foN').textContent=n===all.length?'All '+n+' ready!':n+' of '+all.length+' ready';
+ $('foBody').innerHTML=`<h3>For my application in Workday</h3><p class="soft">These go in as PDFs.</p>${A.map(x=>x.h).join('')}<h3 style="margin-top:30px">For my health records in SurScan</h3><p class="soft">These update by themselves from my vaccines, physical and BLS.</p>${H.map(x=>x.h).join('')}`}
 function upNext(S,Q){
  today=iso(new Date());$('today').textContent='Today is '+day(today).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'.';
- const bk=tests().filter(t=>t.date>=today&&!has(t.total)).map(t=>t.date).sort()[0],ap=(docs.get('vax-phys')||{}).appt;
- const L=[...TODO.filter(q=>!isDone(q[0],S,Q)).map(q=>({d:q[0]==='teas'&&bk||q[0]==='phys'&&ap||target(q[0],S),t:q[1],n:q[2],k:q[0]})),
-  ...kind('task').filter(x=>!x.done&&x.date).map(x=>({d:x.date,t:x.name,n:x.notes,id:x.id})),
-  ...kind('course').filter(c=>c.status==='planned'&&c.start>=today).map(c=>({d:c.start,t:c.name+' starts',n:c.code,c:1}))].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+ const L=items(S,Q);
  const G=[];for(const x of L){const g=G.find(g=>g.d===x.d);g?g.l.push(x):G.push({d:x.d,l:[x]})}
  const show=G.filter((g,i)=>i<4||g.d<=today), how=n=>n===0?'Today':n===1?'Tomorrow':n>0?'In '+n+' days':'Was '+(n===-1?'yesterday':-n+' days ago');
  const od=S.pk==='jan'?['aug','August']:['jan','January'];
  const gone=[...TODO.filter(q=>(docs.get('checks')||{})['x_'+q[0]]).map(q=>({t:q[1],k:q[0]})),...kind('task').filter(x=>x.done).map(x=>({t:x.name,id:x.id}))];
  $('nextBody').innerHTML=`<div class="plan"><span>Following your <b>${S.pk==='jan'?'January':'August'} 2028</b> dates.</span><button id="npl" data-plan="${od[0]}">Switch to ${od[1]}</button></div>`+
- (show.map(g=>{const n=left(g.d);return `<div class="nx"><div class="when"><b>${esc(day(g.d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</b><span class="st ${n<0?'bad':n===0?'good':'todo'}">${how(n)}</span></div><ul>${g.l.map(x=>`<li><div><b>${esc(x.t)}</b>${x.n?`<p class="soft note">${esc(x.n)}</p>`:''}${x.k==='coach'||x.k==='hepb'?`<button id="nq${x.k}" data-notes="${x.k==='coach'?'coach':'clinic'}" style="margin-top:8px">What to say</button>`:''}</div>${x.c?'':`<div class="acts">${x.id?`<button id="nt${esc(x.id)}" data-form="task" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.t)}">Edit</button>`:''}<button id="nd${esc(x.k||x.id)}" data-fin="${esc(x.k||'')}" data-task="${esc(x.id||'')}" aria-label="Mark ${esc(x.t)} done">Done</button></div>`}</li>`).join('')}</ul></div>`}).join('')||'<p class="none">Nothing coming up.</p>')+
+ (show.map(g=>{const n=left(g.d);return `<div class="nx"><div class="when"><b>${esc(day(g.d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</b><span class="st ${n<0?'bad':n===0?'good':'todo'}">${how(n)}</span>${g.l.some(x=>!x.c)?`<button id="dv${g.d}" data-day="${g.d}" class="${n>=0&&g===G.find(z=>left(z.d)>=0)?'main':''}" style="margin-top:8px">Just this day</button>`:''}</div><ul>${g.l.map(x=>`<li><div><b>${esc(x.t)}</b>${x.n?`<p class="soft note">${esc(x.n)}</p>`:''}${x.k==='coach'||x.k==='hepb'?`<button id="nq${x.k}" data-notes="${x.k==='coach'?'coach':'clinic'}" style="margin-top:8px">What to say</button>`:''}</div>${x.c?'':`<div class="acts">${x.id?`<button id="nt${esc(x.id)}" data-form="task" data-id="${esc(x.id)}" aria-label="Edit ${esc(x.t)}">Edit</button>`:''}<button id="nd${esc(x.k||x.id)}" data-fin="${esc(x.k||'')}" data-task="${esc(x.id||'')}" aria-label="Mark ${esc(x.t)} done">Done</button></div>`}</li>`).join('')}</ul></div>`}).join('')||'<p class="none">Nothing coming up.</p>')+
  `<p style="margin-top:14px"><a href="#timelines" style="color:var(--link);font-weight:600">See all my dates</a></p>`+
  (gone.length?`<details id="gone" ${$('gone')?.open?'open':''}><summary>Checked off (${gone.length})</summary><ul class="files">${gone.map(x=>`<li><span style="flex:1">${esc(x.t)}</span><button id="nu${esc(x.k||x.id)}" data-undo="${esc(x.k||'')}" data-task="${esc(x.id||'')}" aria-label="Undo ${esc(x.t)}">Undo</button></li>`).join('')}</ul></details>`:'');
 }
@@ -311,7 +355,7 @@ function render(){
  (()=>{const a=shift(two[1].S.deadline,-12),z=two[0].S.deadline;return a<=z?`<div class="both"><h3>Want to keep both open?</h3><p>Get your physical and TB test between <b>${esc(fmt(a))}</b> and <b>${esc(fmt(z))}</b>. ${[target('phys',two[0].S),target('tb',two[0].S)].every(d=>d>=a&&d<=z)?'Your January dates are in it, so you could skip the August ones. ':''}That window works for both applications${two[1].S.sure?'':', if August’s deadline is what we expect'}. Your TB test still has to be repeated every year.</p><p>Applications don’t carry over. If January doesn’t work out, you apply again for August.</p></div>`:''})();
 
  const pc=n=>Math.min(100,n/59*100), names=l=>l.map(x=>x?x.k+' '+x.c.grade:'').filter(Boolean).join(', ');
- upNext(S,Q);calc(Q);notes();
+ upNext(S,Q);calc(Q);road(S,Q);folder(S,Q);notes();dayView();
  const line=(l,n,m,t)=>`<div class="pt"><b>${l}</b><b class="n">${n} of ${m}</b><div class="bar"><i style="width:${n/m*100}%"></i></div><p class="soft">${t}</p></div>`;
  const T5=Q.t?(Q.low?'A section is under 55%, so this test can’t be used.':Object.entries(SEC).map(([k,x])=>`${x[0]} ${band(Q.t[k])}`).join(', ')+'.'):tests().some(x=>has(x.total))?'Your overall score doesn’t give points. Add your four section scores to see them. Each needs at least 55%.':'Up to 5 points a section once you add scores. You need at least 55% in all four.';
  $('ptsBody').innerHTML=`<p class="big" style="font-size:clamp(40px,7vw,64px)">${Q.total} of 59 points</p><div class="scale"><div class="bar"><i style="width:${pc(Q.total)}%"></i></div>${has(S.goalPts)?`<u style="left:${pc(S.goalPts)}%"><span>Goal ${esc(S.goalPts)}</span></u>`:''}</div>
@@ -387,7 +431,7 @@ function show(form,id,sec,vals){
   else if(ty==='two')c=`<button type="button" id="two">Set expiry to 2 years after I got it</button><p class="soft" style="margin-top:6px">BLS usually lasts 2 years. Go by the date printed on your card.</p>`;
   else c=`<label for="${i}">${l}${h}</label>`+(ty==='select'?`<select id="${i}">${o.opts.map(([a,b])=>`<option value="${esc(a)}" ${a===(v||'')?'selected':''}>${b}</option>`).join('')}</select>`:ty==='area'?`<textarea id="${i}">${esc(v)}</textarea>`:`<input id="${i}" type="${ty}" value="${esc(v)}" ${o.req?'required':''} ${ty==='number'?`min="0" max="${o.max}" step="${o.step}" inputmode="decimal"`:''}>`);
   return `<div id="w-${k}" class="${o.half?'half':''}">${c}</div>`}).join('')+
-  `<p id="err" role="alert"></p><div class="acts"><button class="main" id="save">Save</button><button type="button" id="cancel">Cancel</button>${docs.has(id)&&!['settings','weak'].includes(form)?'<button type="button" id="del">Delete</button>':''}</div>`;
+  `<p id="err" role="alert"></p><div class="acts"><button class="main" id="save">Save</button><button type="button" id="cancel">Cancel</button>${docs.has(id)&&!['settings','weak','trip'].includes(form)?'<button type="button" id="del">Delete</button>':''}</div>`;
  toggle();if(!$('dlg').open)$('dlg').showModal();
 }
 const ready=()=>{if(path&&loaded)return true;say('Your saved info isn’t connected, so nothing can be saved right now.');return false};
@@ -395,14 +439,14 @@ const put=(id,d)=>db.doc(path+'/'+id).set(d);
 async function rmFile(f){await db.doc(path+'/'+f.id).delete();if([...docs].some(([i,d])=>i!==f.id&&d.asset===f.asset))return;try{await assets?.delete(f.asset)}catch{}}
 
 $('form').addEventListener('change',toggle);
-$('chkBody').addEventListener('change',async e=>{const k=e.target.id.slice(2),old=docs.get('checks');if(!ready())return render();const n={...(old||{}),kind:'checks',[k]:e.target.checked};docs.set('checks',n);render();
+$('chkBody').addEventListener('change',async e=>{const k=e.target.id.slice(2),old=docs.get('checks');if(!ready())return render();if(e.target.checked)party(k==='apply');const n={...(old||{}),kind:'checks',[k]:e.target.checked};docs.set('checks',n);render();
  try{await put('checks',n)}catch{old?docs.set('checks',old):docs.delete('checks');render();say('That didn’t save. Try again.')}});
 $('form').addEventListener('submit',async e=>{e.preventDefault();if(!ready()){$('err').textContent='Not saved: your saved info isn’t connected.';return}
  const v=values(),o=open;
  if(o.form==='cert'&&v.status!=='want'&&v.issued&&v.expires&&v.expires<v.issued||o.form==='course'&&v.start&&v.end&&v.end<v.start){$('err').textContent='The later date comes before the first one. Check both dates.';return}
  if(o.form==='course'&&v.status==='planned')v.grade='';
- const id=o.id||(o.id=uid()),b=$('save');b.disabled=true;b.textContent='Saving…';
- try{await put(id,{...(docs.get(id)||{}),...v,kind:o.form==='weak'?'teas':o.form});if(o.form==='teas')sel=id;$('dlg').close();render();say('Saved')}
+ const id=o.id||(o.id=uid()),b=$('save'),was=docs.get(id)||{},pass=x=>Object.keys(SEC).every(k=>x[k]>=55);b.disabled=true;b.textContent='Saving…';
+ try{await put(id,{...(docs.get(id)||{}),...v,kind:o.form==='weak'?'teas':o.form});if(o.form==='teas')sel=id;$('dlg').close();const big=o.form==='teas'&&pass(v)&&!pass(was),win=o.form==='course'&&v.status==='done'&&(PTS[v.grade]>=2||v.grade==='CP')&&!(was.status==='done'&&was.grade===v.grade)||o.form==='cert'&&v.status==='have'&&was.status==='want';render();if(big||win)party(big);say(big?'You passed the TEAS! Saved':win?'You did it! Saved':'Saved')}
  catch(x){$('err').textContent='That didn’t save. Check your connection and try again.';b.disabled=false;b.textContent='Save'}});
 $('dlg').addEventListener('close',()=>{open=null;if(back)$(back)?.focus({preventScroll:true})});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
@@ -437,14 +481,23 @@ const count=async(k,g)=>{if(!ready()){simKey='';return calc(points())}
  if(g&&!kind('course').some(c=>codeOf(c)===k&&c.status!=='done'))change(id,()=>({kind:'course',name:NAMES[k]||k,code:k,credits:/^(BIOL 2|CHEM)/.test(k)?4:3,status:'planned',notes:'I intend to sign up for this'}));
  else if(!g&&d&&!d.start&&d.notes==='I intend to sign up for this'){docs.delete(id);render();try{await db.doc(path+'/'+id).delete()}catch{docs.set(id,d);render()}}};
 $('calcIn').addEventListener('input',e=>{const x=e.target;if(x.dataset.plan2){if(!x.checked)delete sim.gr[x.dataset.plan2];return count(x.dataset.plan2,x.checked)}if(x.dataset.sim)sim.gr[x.dataset.sim]=x.value;else if(x.dataset.simt)sim.t[x.dataset.simt]=x.value===''?'':Math.min(100,+x.value);else if(x.id==='cptk')sim.ptk=x.checked;else if(x.id==='ccred')sim.cred=x.checked;calc(points())});
+$('dayBody').addEventListener('change',e=>{const k=e.target.dataset.tick,v=e.target.checked;if(k)change('day',o=>({...o,kind:'day',t:{...(o.t||{}),[k]:v}}))});
+$('dayDlg').addEventListener('close',()=>{const d=dayOn;dayOn=null;$('dv'+d)?.focus({preventScroll:true})});
+$('foBody').addEventListener('change',e=>{const k=e.target.dataset.paper,v=e.target.value;if(k){change('folder',o=>({...o,kind:'folder',[k]:v}),'Saved');if(v==='have')party()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
- if(b.id==='qBtn'||s.notes){if(!loaded)return ready();$('notes').showModal();notes(true);if(s.notes)$('qh'+s.notes).scrollIntoView()}
+ if(s.day){if(!loaded)return ready();dayOn=s.day;$('dayDlg').showModal();dayView();$('dayDlg').scrollTop=0}
+ else if(b.id==='dayX')$('dayDlg').close();
+ else if(s.trip){if(!loaded)return ready();back=b.id;const t=docs.get('trip-'+s.trip)||{};show('trip','trip-'+s.trip,'',{where:t.where||'',bring:has(t.bring)?t.bring:(BRING[s.trip]||[]).join('\n')})}
+ else if(b.id==='ics'){if(!loaded)return ready();if(!dl)return say('Calendar files aren’t available here. Open the page in a web browser while signed in to Claude.');const f=ics(conf(),points());if(!f.n)return say('There are no upcoming dates to add.');
+  try{await dl.save({filename:'nursing-school-dates.ics',data:f.text});say(`Saved ${f.n} dates. Open the file to add them to your calendar.`)}catch(x){say(x?.code==='declined'?'No problem, nothing was saved.':x?.code==='host_unavailable'?'This app can’t save files. Open the page in a web browser and try again.':'That didn’t save. Try again in a minute.')}}
+ else if(b.id==='qBtn'||s.notes){if(!loaded)return ready();$('notes').showModal();notes(true);if(s.notes)$('qh'+s.notes).scrollIntoView()}
  else if(b.id==='qClose')$('notes').close();
  else if(s.got){if(!loaded)return ready();const c=kind('course').find(c=>codeOf(c)===s.got&&c.status!=='done');back=b.id;show('course',c?.id||'','',{name:NAMES[s.got]||s.got,code:s.got,credits:/^(BIOL 2|CHEM)/.test(s.got)?4:3,...(c||{}),notes:c?.notes==='I intend to sign up for this'?'':c?.notes||'',status:'done'});$('f-grade').focus()}
  else if(b.id==='simReset'){simKey=simBase='';calc(points())}
  else if(b.id==='qAdd'){const v=$('qNew').value.trim();if(!v)return $('qNew').focus();if(!ready())return;$('qNew').value='';const to=$('qFor').value,id='q-'+uid(),n=Math.max(0,...qs().map(q=>q.n||0))+1;const p=change(id,()=>({kind:'q',q:v,a:'',n,to}));notes(true);await p;if(!docs.has(id))$('qNew').value=v;notes(true)}
  else if(s.qdel){if(!s.sure){s.sure=1;b.textContent='Delete for good?';return}if(!ready())return;const o=docs.get(s.qdel);docs.delete(s.qdel);notes(true);try{await db.doc(path+'/'+s.qdel).delete()}catch{docs.set(s.qdel,o);notes(true);say('That didn’t delete. Try again.')}}
  else if(s.fin!==undefined||s.undo!==undefined){const on=s.fin!==undefined,k=s.fin||s.undo;
+  if(on)party(k==='teas'||k==='apply');
   if(s.task)change(s.task,o=>({...o,done:on}),on?'Checked off':'Back on your list');
   else change('checks',o=>({...o,kind:'checks',[DIRECT.includes(k)?k:'x_'+k]:on}),on?'Checked off':'Back on your list')}
 });
@@ -462,7 +515,7 @@ render();
  const timer=setTimeout(()=>{if(!loaded)off('Still connecting to your saved info. If this stays, open the page from claude.ai while signed in.')},10000);
  try{
   if(!window.claude?.use)return off('Open this page from claude.ai to save your info.');
-  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);claude.use('assets').then(a=>assets=a);
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);claude.use('assets').then(a=>assets=a);claude.use('downloads').then(a=>dl=a);
   const id=u&&await u.id();if(!d||!id)return off('Sign in to Claude to save your info here.');
   db=d;path='data/users/'+id;
   db.collection(path).onSnapshot(s=>{docs=new Map(s.docs.map(x=>[x.id,x.data()]));if(!loaded&&s.metadata?.fromCache&&!s.docs.length)return;loaded=true;clearTimeout(timer);$('state').hidden=true;render();resume()},()=>{loaded=false;off('Your saved info couldn’t load. Reload the page to try again.')});
